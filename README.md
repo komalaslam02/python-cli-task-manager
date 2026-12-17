@@ -307,4 +307,4 @@ Completed tasks:
 ## Author Details
 - **GitHub Username:** komalaslam02
 - **GitHub Repository URL:** https://github.com/komalaslam02/python-cli-task-manager
-- **Email Address:** ADD-YOUR-EMAIL-HERE
+- **Email Address:** komalaslamdev@gmail.com
