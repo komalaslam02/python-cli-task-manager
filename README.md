@@ -1,6 +1,6 @@
 ![CLI Task Manager banner](assets/banner.svg)
 
-<p align="center"><a href="https://komalaslam02.github.io/python-cli-task-manager/"><img src="assets/live_preview.svg" alt="Live Preview" width="220"></a></p>
+<p align="center"><a href="https://komalaslam02.github.io/python-cli-task-manager/index.html"><img src="assets/live_preview.svg" alt="Live Preview" width="220"></a></p>
 
 # CLI Task Manager
 
@@ -245,7 +245,7 @@ Completed tasks:
 ```
 
 ## Unit Cases and Test Cases with Test Results
-**Result: 35/35 passed** on Python 3.12.3, 16 December 2026.
+**Result: 35/35 passed** on Python 3.12.3, 20 December 2026.
 
 ![Test results chart](assets/test_results.svg)
 
