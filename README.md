@@ -1,6 +1,10 @@
 ![CLI Task Manager banner](assets/banner.svg)
 
-<p align="center"><a href="https://komalaslam02.github.io/python-cli-task-manager/index.html"><img src="assets/live_preview.svg" alt="Live Preview" width="220"></a></p>
+<div align="center">
+
+[![Live Preview](https://img.shields.io/badge/Live_Preview-Open-10b981?style=for-the-badge)](https://komalaslam02.github.io/python-cli-task-manager/index.html)
+
+</div>
 
 # CLI Task Manager
 
@@ -21,9 +25,9 @@ python-cli-task-manager/
 ├── task_manager.py
 ├── task_summary_analyzer.py
 ├── README.md
-├── index.html   (live preview page)
+├── index.html   (web app preview)
 ├── assets/   (banner and chart)
-└── tests/    (run_tests.py)
+└── tests/    (run_tests.py, web_preview_test.js)
 ```
 
 ## Methodology
@@ -31,6 +35,7 @@ python-cli-task-manager/
 2. Stored fixed options in tuples, and tasks as a list of dictionaries.
 3. Validated every input and repeated the prompt on errors.
 4. Tested functions directly (unit cases), then ran each program with scripted keyboard input (test cases).
+5. Built a browser version (`index.html`) and tested it in a simulated browser.
 
 ## Description of Both Programs
 
@@ -104,6 +109,76 @@ python task_summary_analyzer.py   # Program 2
 python tests/run_tests.py         # optional: re-run all tests
 ```
 On macOS or Linux use `python3` if `python` is not found. Follow the on-screen prompts.
+
+## Web App Preview
+<div align="center">
+
+[![Open the web app](https://img.shields.io/badge/Open_the_Web_App-10b981?style=for-the-badge)](https://komalaslam02.github.io/python-cli-task-manager/index.html)
+
+</div>
+
+`index.html` is a browser version of both programs, so the project can be shown like a real web app. It needs no installation and no internet connection once opened.
+
+| Tab | What you can do |
+|---|---|
+| Task Manager | Add tasks (title, description, category), search by ID or title, filter by category, mark Pending or Completed, delete, see live counts |
+| Summary Analyzer | Enter a task count, fill in tasks, and get totals, category bars, completion percentage, and pending and completed lists |
+| About | How the web page maps to the Python programs |
+
+```mermaid
+flowchart LR
+    A[Browser: index.html] --> B[Task Manager tab]
+    A --> C[Summary Analyzer tab]
+    B --> D[Validate input]
+    C --> D
+    D --> E[Update task list in memory]
+    E --> F[Redraw page]
+```
+
+**How to open it:** click the Live Preview badge at the top, or download `index.html` and double-click it.
+
+**Important:** the web page follows the same rules and calculations as the Python programs, but the assessed programs are `task_manager.py` and `task_summary_analyzer.py`. Data is kept in memory and cleared when the page is refreshed, just like the command-line versions.
+
+### Web preview test results
+**Result: 30/30 passed.** These tests load `index.html` in a simulated browser (jsdom), click the buttons and read the page.
+
+```bash
+npm install jsdom
+node tests/web_preview_test.js
+```
+
+| ID | Scenario | Expected (output contains) | Result |
+|---|---|---|---|
+| WP01 | Page opens with empty task list | `No tasks available.` | Pass |
+| WP02 | Add a valid task | `Task added successfully with ID 1.` | Pass |
+| WP02b | Counts after adding (total/pending/completed) | `1/1/0` | Pass |
+| WP03 | Empty title is rejected | `title cannot be empty` | Pass |
+| WP04 | Empty description is rejected | `description cannot be empty` | Pass |
+| WP05 | No category selected is rejected | `valid category` | Pass |
+| WP05b | Rejected tasks are not added | `1/1/0` | Pass |
+| WP06 | Search by title (any letter case) | `Complete Python project` | Pass |
+| WP07 | Search by task ID | `Complete Python project` | Pass |
+| WP08 | Search for a missing task | `Task not found.` | Pass |
+| WP09 | Update status to Completed | `updated to Completed` | Pass |
+| WP09b | Counts after update | `1/0/1` | Pass |
+| WP10 | Filter by a category with no tasks | `No tasks found in Health.` | Pass |
+| WP10b | Filter by Study shows the task | `Complete Python project` | Pass |
+| WP11 | Delete a task | `deleted successfully` | Pass |
+| WP11b | List is empty after delete | `No tasks available.` | Pass |
+| WP12 | Deleted ID is not reused | `with ID 2.` | Pass |
+| WP13 | Analyzer rejects text as count | `whole number` | Pass |
+| WP14 | Analyzer rejects negative count | `cannot be negative` | Pass |
+| WP15 | Zero tasks | `No tasks to analyze.` | Pass |
+| WP15b | Zero tasks percentage | `0.00%` | Pass |
+| WP16 | Analyzer rejects empty title | `title cannot be empty` | Pass |
+| WP16b | Analyzer rejects missing category | `valid category` | Pass |
+| WP16c | Analyzer rejects missing status | `valid status` | Pass |
+| WP17 | Mixed statuses give 33.33% | `33.33%` | Pass |
+| WP17b | Mixed: completed/pending counts | `1/2` | Pass |
+| WP18 | All completed gives 100% | `100.00%` | Pass |
+| WP19 | All pending gives 0% | `0.00%` | Pass |
+| WP20 | Same category repeated | `3` | Pass |
+| WP21 | Sample data button builds the 33.33% report | `33.33%` | Pass |
 
 ## Sample Input and Output
 Captured from real runs; typed input appears after each prompt.
@@ -310,4 +385,4 @@ Completed tasks:
 ## Author Details
 - **GitHub Username:** komalaslam02
 - **GitHub Repository URL:** https://github.com/komalaslam02/python-cli-task-manager
-- **Email Address:** komalaslamdev@gmail.com
+- **Email Address:** komalaslamdev@gmaail.com
