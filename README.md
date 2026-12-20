@@ -1,5 +1,7 @@
 ![CLI Task Manager banner](assets/banner.svg)
 
+<p align="center"><a href="https://komalaslam02.github.io/python-cli-task-manager/"><img src="assets/live_preview.svg" alt="Live Preview" width="220"></a></p>
+
 # CLI Task Manager
 
 ## Project Title and Overview
@@ -19,6 +21,7 @@ python-cli-task-manager/
 ├── task_manager.py
 ├── task_summary_analyzer.py
 ├── README.md
+├── index.html   (live preview page)
 ├── assets/   (banner and chart)
 └── tests/    (run_tests.py)
 ```
