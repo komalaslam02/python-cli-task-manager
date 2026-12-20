@@ -1,366 +1,149 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assessment Preview: CLI Task Manager</title><style>:root{--bg:#fff;--fg:#1e293b;--soft:#f1f5f9;--line:#cbd5e1;color-scheme:light}@media(prefers-color-scheme:dark){:root{--bg:#0b1120;--fg:#e2e8f0;--soft:#1e293b;--line:#334155;color-scheme:dark}}body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;max-width:960px;margin:auto;padding:20px}header{background:#0f172a;color:#fff;padding:24px;border-radius:12px}h2{border-bottom:3px solid #34d399}a{color:#10b981;margin-right:16px}pre{background:var(--soft);padding:12px;overflow:auto;border-radius:8px}.t{background:#020617;color:#d1fae5;max-height:420px}.w{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}.ok{color:#10b981;white-space:nowrap}summary{cursor:pointer;font-weight:600;margin:12px 0}</style></head><body><header><h1>Project Studio: CLI Task Manager</h1><p>Assessment preview · 35/35 tests passed</p></header><p><a href="#p1">Program 1</a><a href="#p2">Program 2</a><a href="#sub">Submission</a></p><div id="p1"><section><h2>Program 1: CLI Task Manager</h2><h3>Requirements</h3><div class="w"><table><tr><th>Requirement</th><th>Where in code</th><th>Checked by</th></tr><tr><td>Add a task: title, description, category, unique ID, Pending, no empty fields</td><td>add_task</td><td>TM01–TM04</td></tr><tr><td>Display all tasks, with empty-list message</td><td>display_all</td><td>TM05, TM12</td></tr><tr><td>Search by ID or title</td><td>search_task</td><td>TM06–TM08</td></tr><tr><td>Update status with validation</td><td>update_status</td><td>TM09–TM11</td></tr><tr><td>Delete by ID</td><td>delete_task</td><td>TM12, TM13</td></tr><tr><td>Display by category</td><td>display_by_category</td><td>TM14</td></tr><tr><td>Count total, pending, completed</td><td>count_tasks</td><td>TM09, TM15</td></tr><tr><td>Menu repeats, handles invalid choice, exits</td><td>main</td><td>TM16, TM17</td></tr></table></div><h3>Sample run</h3><pre class="t">===== CLI TASK MANAGER =====
-1. Add a new task
-2. Display all tasks
-3. Search for a task
-4. Update task status
-5. Delete a task
-6. Display tasks by category
-7. Count tasks
-8. Exit
-Enter your choice (1-8): 1
-Task title: Complete Python project
-Task description: Build both programs
-Select category (1. Study, 2. Work, 3. Personal, 4. Health): Study
-Task added successfully with ID 1.
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLI Task Manager · Web App Preview</title>
+<meta name="claude:search" content="Browser version of the Project Studio CLI Task Manager assignment. Add, search, update, delete and filter tasks, and analyze task progress with a summary report. Looks like a small dark and light themed task tracker.">
+<style>
+:root{--bg:#f8fafc;--card:#fff;--fg:#0f172a;--mut:#64748b;--line:#e2e8f0;--acc:#10b981;--acc2:#047857;--err:#dc2626;--hd:#0f172a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1120;--card:#111a2e;--fg:#e2e8f0;--mut:#94a3b8;--line:#243049;--acc:#34d399;--acc2:#10b981;--err:#f87171;--hd:#020617;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+header{background:var(--hd);color:#fff;padding:28px 20px 0}.wrap{max-width:1040px;margin:auto}
+h1{margin:0;font-size:28px}header p{margin:4px 0 16px;color:#94a3b8}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:none;border:0;color:#94a3b8;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;border-bottom:3px solid transparent}
+nav button[aria-selected=true]{color:#fff;border-color:#34d399}
+main{padding:20px}.grid{display:grid;grid-template-columns:320px 1fr;gap:18px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}h2{margin:0 0 12px;font-size:18px}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:13px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+textarea{resize:vertical;min-height:70px}button.p,button.s{font:inherit;font-weight:600;border-radius:8px;padding:9px 14px;cursor:pointer;border:1px solid var(--acc2)}
+button.p{background:var(--acc2);color:#fff;margin-top:12px}button.s{background:none;color:var(--fg);border-color:var(--line);padding:5px 10px;font-size:13px}button.s.d{color:var(--err)}
+.msg{min-height:22px;margin-top:10px;font-weight:600;font-size:14px}.msg.ok{color:var(--acc2)}.msg.err{color:var(--err)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.bar>*{flex:1 1 150px;width:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:600}.chip b{color:var(--acc2);margin-left:6px}
+.task{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;display:grid;gap:4px}.task h3{margin:0;font-size:16px}.task p{margin:0;color:var(--mut)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}.tag{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--bg);border:1px solid var(--line)}
+.tag.Completed{color:var(--acc2);border-color:var(--acc2)}.tag.Pending{color:#d97706;border-color:#d97706}.sp{flex:1}
+.empty{color:var(--mut);text-align:center;padding:26px 0;font-weight:600}
+.row{display:grid;grid-template-columns:1fr 150px 150px;gap:8px;margin-bottom:8px}@media(max-width:700px){.row{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.stat{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}.stat b{display:block;font-size:26px;color:var(--acc2)}
+.cr{display:grid;grid-template-columns:90px 1fr 30px;gap:8px;align-items:center;margin:6px 0}.track{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden}.fill{height:100%;background:var(--acc)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.two{grid-template-columns:1fr}}li{margin:2px 0}a{color:var(--acc2)}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}.w{overflow-x:auto}
+</style></head><body>
+<header><div class="wrap"><h1>CLI Task Manager</h1><p>Project Studio · web app preview of both Python programs</p>
+<nav role="tablist"><button role="tab" data-tab="tm" aria-selected="true">Task Manager</button><button role="tab" data-tab="an" aria-selected="false">Summary Analyzer</button><button role="tab" data-tab="ab" aria-selected="false">About</button></nav></div></header>
+<main class="wrap">
+<section id="tab-tm"><div class="grid">
+<div class="card"><h2>Add a new task</h2>
+<label for="title">Task title</label><input id="title" maxlength="80" placeholder="e.g. Complete Python project">
+<label for="desc">Task description</label><textarea id="desc" placeholder="e.g. Build both programs"></textarea>
+<label for="cat">Category</label><select id="cat"><option value="">Select category</option><option>Study</option><option>Work</option><option>Personal</option><option>Health</option></select>
+<button class="p" id="addBtn">Add task</button><div class="msg" id="tmMsg" role="status"></div></div>
+<div class="card"><h2>Your tasks</h2>
+<div class="chips"><span class="chip">Total<b id="cTotal">0</b></span><span class="chip">Pending<b id="cPending">0</b></span><span class="chip">Completed<b id="cDone">0</b></span></div>
+<div class="bar"><input id="search" placeholder="Search by task ID or title" aria-label="Search"><select id="filter" aria-label="Filter by category"><option>All</option><option>Study</option><option>Work</option><option>Personal</option><option>Health</option></select></div>
+<div id="list"></div></div></div></section>
 
-===== CLI TASK MANAGER =====
-1. Add a new task
-2. Display all tasks
-3. Search for a task
-4. Update task status
-5. Delete a task
-6. Display tasks by category
-7. Count tasks
-8. Exit
-Enter your choice (1-8): 1
-Task title: Morning walk
-Task description: 30 minutes
-Select category (1. Study, 2. Work, 3. Personal, 4. Health): 4
-Task added successfully with ID 2.
+<section id="tab-an" hidden><div class="card"><h2>Task Summary and Progress Analyzer</h2>
+<p style="margin-top:0;color:var(--mut)">Works on its own: it collects its own tasks and does not use the Task Manager tab.</p>
+<div class="bar"><input id="count" inputmode="numeric" placeholder="How many tasks do you want to analyze?" aria-label="Number of tasks"><button class="p" id="makeBtn" style="margin:0;flex:0 0 auto">Create task forms</button><button class="s" id="sampleBtn" style="flex:0 0 auto">Fill sample data</button></div>
+<div id="forms"></div><div class="msg" id="anMsg" role="status"></div><div id="report"></div></div></section>
 
-===== CLI TASK MANAGER =====
-1. Add a new task
-2. Display all tasks
-3. Search for a task
-4. Update task status
-5. Delete a task
-6. Display tasks by category
-7. Count tasks
-8. Exit
-Enter your choice (1-8): 4
-Enter task ID to update: 1
-Select status (1. Pending, 2. Completed): Completed
-Task 1 status updated to Completed.
+<section id="tab-ab" hidden><div class="card"><h2>About this preview</h2>
+<p>This page is a browser version of the two Python programs submitted for Project Studio. It follows the same rules: unique task IDs that are never reused, a fixed list of categories and statuses, no empty titles or descriptions, and the same summary calculations. Data stays in the page and is cleared on refresh, like the command-line programs.</p>
+<p>The assessed work is the Python files <code>task_manager.py</code> and <code>task_summary_analyzer.py</code>. Test results are in the README.</p>
+<div class="w"><table><tr><th>Python program</th><th>Web preview</th></tr>
+<tr><td>Add task, unique ID, Pending</td><td>Task Manager: Add task</td></tr><tr><td>Display, search, filter</td><td>Task list, search box, category filter</td></tr>
+<tr><td>Update status, delete</td><td>Buttons on each task</td></tr><tr><td>Count tasks</td><td>Total, Pending, Completed chips</td></tr>
+<tr><td>Program 2 report</td><td>Summary Analyzer tab</td></tr></table></div>
+<p><a href="https://github.com/komalaslam02/python-cli-task-manager">View the GitHub repository</a></p></div></section>
+</main>
+<script>
+const CATEGORIES=["Study","Work","Personal","Health"],STATUSES=["Pending","Completed"];
+let tasks=[],nextId=1;
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function say(node,msg,ok){node.textContent=msg;node.className="msg "+(msg?(ok?"ok":"err"):"")}
 
-===== CLI TASK MANAGER =====
-1. Add a new task
-2. Display all tasks
-3. Search for a task
-4. Update task status
-5. Delete a task
-6. Display tasks by category
-7. Count tasks
-8. Exit
-Enter your choice (1-8): 2
-----------------------------------------
-ID          : 1
-Title       : Complete Python project
-Description : Build both programs
-Category    : Study
-Status      : Completed
-----------------------------------------
-ID          : 2
-Title       : Morning walk
-Description : 30 minutes
-Category    : Health
-Status      : Pending
-----------------------------------------
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  ["tm","an","ab"].forEach(t=>$("tab-"+t).hidden=t!==b.dataset.tab)}));
 
-===== CLI TASK MANAGER =====
-1. Add a new task
-2. Display all tasks
-3. Search for a task
-4. Update task status
-5. Delete a task
-6. Display tasks by category
-7. Count tasks
-8. Exit
-Enter your choice (1-8): 7
-Total tasks     : 2
-Pending tasks   : 1
-Completed tasks : 1
+/* ---------- Program 1: Task Manager ---------- */
+function addTask(){
+  const title=$("title").value.trim(),desc=$("desc").value.trim(),cat=$("cat").value,m=$("tmMsg");
+  if(!title)return say(m,"Error: task title cannot be empty.");
+  if(!desc)return say(m,"Error: task description cannot be empty.");
+  if(!CATEGORIES.includes(cat))return say(m,"Error: please select a valid category.");
+  tasks.push({id:nextId,title,description:desc,category:cat,status:STATUSES[0]});
+  say(m,`Task added successfully with ID ${nextId}.`,true);nextId++;
+  $("title").value=$("desc").value="";$("cat").value="";render();
+}
+function setStatus(t){t.status=t.status==="Pending"?"Completed":"Pending";say($("tmMsg"),`Task ${t.id} status updated to ${t.status}.`,true);render()}
+function removeTask(t){tasks=tasks.filter(x=>x!==t);say($("tmMsg"),`Task ${t.id} '${t.title}' deleted successfully.`,true);render()}
+function render(){
+  const q=$("search").value.trim().toLowerCase(),f=$("filter").value,list=$("list"),done=tasks.filter(t=>t.status==="Completed").length;
+  $("cTotal").textContent=tasks.length;$("cDone").textContent=done;$("cPending").textContent=tasks.length-done;
+  const shown=tasks.filter(t=>(f==="All"||t.category===f)&&(!q||String(t.id)===q||t.title.toLowerCase().includes(q)));
+  list.replaceChildren();
+  if(!shown.length){list.append(el("div","empty",!tasks.length?"No tasks available.":q?"Task not found.":`No tasks found in ${f}.`));return}
+  shown.forEach(t=>{
+    const c=el("div","task"),meta=el("div","meta"),next=t.status==="Pending"?"Completed":"Pending";
+    const upd=el("button","s",`Mark ${next}`),del=el("button","s d","Delete");
+    upd.addEventListener("click",()=>setStatus(t));del.addEventListener("click",()=>removeTask(t));
+    meta.append(el("span","tag","ID "+t.id),el("span","tag",t.category),el("span","tag "+t.status,t.status),el("span","sp"),upd,del);
+    c.append(el("h3","",t.title),el("p","",t.description),meta);list.append(c)});
+}
+$("addBtn").addEventListener("click",addTask);$("search").addEventListener("input",render);$("filter").addEventListener("change",render);render();
 
-===== CLI TASK MANAGER =====
-1. Add a new task
-2. Display all tasks
-3. Search for a task
-4. Update task status
-5. Delete a task
-6. Display tasks by category
-7. Count tasks
-8. Exit
-Enter your choice (1-8): 8
-Goodbye!</pre><h3>Test results</h3><div class="w"><table><tr><th>ID</th><th>Type</th><th>Scenario</th><th>Expected</th><th>Result</th></tr><tr><td>TM01</td><td>Valid</td><td>Add a valid task</td><td>Task saved with ID 1</td><td class="ok">✔ Pass</td></tr><tr><td>TM02</td><td>Invalid</td><td>Empty title</td><td>Error, then asks again</td><td class="ok">✔ Pass</td></tr><tr><td>TM03</td><td>Invalid</td><td>Empty description</td><td>Error, then asks again</td><td class="ok">✔ Pass</td></tr><tr><td>TM04</td><td>Invalid</td><td>Invalid category</td><td>Error, then asks again</td><td class="ok">✔ Pass</td></tr><tr><td>TM05</td><td>Boundary</td><td>View empty task list</td><td>Empty-list message</td><td class="ok">✔ Pass</td></tr><tr><td>TM06</td><td>Valid</td><td>Search existing task by ID</td><td>Task details shown</td><td class="ok">✔ Pass</td></tr><tr><td>TM07</td><td>Valid</td><td>Search by title, other case</td><td>Task details shown</td><td class="ok">✔ Pass</td></tr><tr><td>TM08</td><td>Invalid</td><td>Search missing task</td><td>Not-found message</td><td class="ok">✔ Pass</td></tr><tr><td>TM09</td><td>Valid</td><td>Update status</td><td>Status becomes Completed</td><td class="ok">✔ Pass</td></tr><tr><td>TM10</td><td>Invalid</td><td>Update unknown ID</td><td>Error message</td><td class="ok">✔ Pass</td></tr><tr><td>TM11</td><td>Invalid</td><td>Invalid status</td><td>Error, then asks again</td><td class="ok">✔ Pass</td></tr><tr><td>TM12</td><td>Valid</td><td>Delete a task</td><td>Task removed</td><td class="ok">✔ Pass</td></tr><tr><td>TM13</td><td>Invalid</td><td>Delete non-numeric ID</td><td>Error message</td><td class="ok">✔ Pass</td></tr><tr><td>TM14</td><td>Valid</td><td>Filter by category</td><td>Only matching tasks</td><td class="ok">✔ Pass</td></tr><tr><td>TM15</td><td>Boundary</td><td>Count with no tasks</td><td>All counts are 0</td><td class="ok">✔ Pass</td></tr><tr><td>TM16</td><td>Invalid</td><td>Invalid menu option</td><td>Error, menu repeats</td><td class="ok">✔ Pass</td></tr><tr><td>TM17</td><td>Valid</td><td>Exit</td><td>Program ends</td><td class="ok">✔ Pass</td></tr></table></div><details><summary>Source code: task_manager.py</summary><pre>&quot;&quot;&quot;Program 1: CLI Task Manager - add, view, search, update, delete and count tasks.&quot;&quot;&quot;
-
-CATEGORIES = (&quot;Study&quot;, &quot;Work&quot;, &quot;Personal&quot;, &quot;Health&quot;)  # fixed options (tuples)
-STATUSES = (&quot;Pending&quot;, &quot;Completed&quot;)
-
-tasks = []        # global list; each task is a dictionary
-next_task_id = 1  # global counter, so deleted IDs are never reused
-
-
-def get_non_empty(prompt):
-    &quot;&quot;&quot;Ask until the user types something other than blank space.&quot;&quot;&quot;
-    while True:
-        value = input(prompt).strip()
-        if value:
-            return value
-        print(&quot;Error: this field cannot be empty.&quot;)
-
-
-def choose_option(label, options):
-    &quot;&quot;&quot;Let the user pick from a tuple by number or name.&quot;&quot;&quot;
-    menu = &quot;, &quot;.join(f&quot;{number}. {name}&quot; for number, name in enumerate(options, 1))
-    while True:
-        choice = input(f&quot;Select {label} ({menu}): &quot;).strip().title()
-        if choice in options:
-            return choice
-        for number, name in enumerate(options, 1):
-            if choice == str(number):
-                return name
-        print(f&quot;Error: invalid {label}. Please try again.&quot;)
-
-
-def find_by_id(task_id):
-    &quot;&quot;&quot;Return the task with this ID (given as text), or None.&quot;&quot;&quot;
-    for task in tasks:
-        if str(task[&quot;id&quot;]) == task_id:
-            return task
-    return None
-
-
-def search_matches(keyword):
-    &quot;&quot;&quot;Return tasks whose ID equals, or title contains, the keyword.&quot;&quot;&quot;
-    keyword = keyword.strip().lower()
-    if not keyword:
-        return []
-    return [task for task in tasks
-            if str(task[&quot;id&quot;]) == keyword or keyword in task[&quot;title&quot;].lower()]
-
-
-def show_tasks(task_list):
-    &quot;&quot;&quot;Print the full details of every task in task_list.&quot;&quot;&quot;
-    for task in task_list:
-        print(&quot;-&quot; * 40)
-        print(f&quot;ID          : {task[&#x27;id&#x27;]}&quot;)
-        print(f&quot;Title       : {task[&#x27;title&#x27;]}&quot;)
-        print(f&quot;Description : {task[&#x27;description&#x27;]}&quot;)
-        print(f&quot;Category    : {task[&#x27;category&#x27;]}&quot;)
-        print(f&quot;Status      : {task[&#x27;status&#x27;]}&quot;)
-    print(&quot;-&quot; * 40)
-
-
-def add_task():
-    global next_task_id
-    title = get_non_empty(&quot;Task title: &quot;)
-    description = get_non_empty(&quot;Task description: &quot;)
-    category = choose_option(&quot;category&quot;, CATEGORIES)
-    tasks.append({&quot;id&quot;: next_task_id, &quot;title&quot;: title, &quot;description&quot;: description,
-                  &quot;category&quot;: category, &quot;status&quot;: STATUSES[0]})
-    print(f&quot;Task added successfully with ID {next_task_id}.&quot;)
-    next_task_id += 1
-
-
-def display_all():
-    if not tasks:
-        print(&quot;No tasks available.&quot;)
-        return
-    show_tasks(tasks)
-
-
-def search_task():
-    matches = search_matches(input(&quot;Enter task ID or title: &quot;))
-    if matches:
-        show_tasks(matches)
-    else:
-        print(&quot;Task not found.&quot;)
-
-
-def update_status():
-    task = find_by_id(input(&quot;Enter task ID to update: &quot;).strip())
-    if task is None:
-        print(&quot;Error: invalid or unavailable task ID.&quot;)
-        return
-    task[&quot;status&quot;] = choose_option(&quot;status&quot;, STATUSES)
-    print(f&quot;Task {task[&#x27;id&#x27;]} status updated to {task[&#x27;status&#x27;]}.&quot;)
-
-
-def delete_task():
-    task = find_by_id(input(&quot;Enter task ID to delete: &quot;).strip())
-    if task is None:
-        print(&quot;Error: invalid or unavailable task ID.&quot;)
-        return
-    tasks.remove(task)
-    print(f&quot;Task {task[&#x27;id&#x27;]} &#x27;{task[&#x27;title&#x27;]}&#x27; deleted successfully.&quot;)
-
-
-def display_by_category():
-    category = choose_option(&quot;category&quot;, CATEGORIES)
-    matches = [task for task in tasks if task[&quot;category&quot;] == category]
-    if matches:
-        show_tasks(matches)
-    else:
-        print(f&quot;No tasks found in {category}.&quot;)
-
-
-def count_tasks():
-    completed = len([task for task in tasks if task[&quot;status&quot;] == &quot;Completed&quot;])
-    print(f&quot;Total tasks     : {len(tasks)}&quot;)
-    print(f&quot;Pending tasks   : {len(tasks) - completed}&quot;)
-    print(f&quot;Completed tasks : {completed}&quot;)
-
-
-def show_menu():
-    print(&quot;\n===== CLI TASK MANAGER =====&quot;)
-    print(&quot;1. Add a new task\n2. Display all tasks\n3. Search for a task&quot;)
-    print(&quot;4. Update task status\n5. Delete a task\n6. Display tasks by category&quot;)
-    print(&quot;7. Count tasks\n8. Exit&quot;)
-
-
-def main():
-    actions = {&quot;1&quot;: add_task, &quot;2&quot;: display_all, &quot;3&quot;: search_task, &quot;4&quot;: update_status,
-               &quot;5&quot;: delete_task, &quot;6&quot;: display_by_category, &quot;7&quot;: count_tasks}
-    try:
-        while True:
-            show_menu()
-            choice = input(&quot;Enter your choice (1-8): &quot;).strip()
-            if choice == &quot;8&quot;:
-                print(&quot;Goodbye!&quot;)
-                break
-            if choice in actions:
-                actions[choice]()
-            else:
-                print(&quot;Invalid choice. Please enter a number from 1 to 8.&quot;)
-    except (KeyboardInterrupt, EOFError):  # Ctrl+C / Ctrl+D
-        print(&quot;\nProgram closed.&quot;)
-
-
-if __name__ == &quot;__main__&quot;:
-    main()
-</pre></details></section></div><div id="p2"><section><h2>Program 2: Task Summary and Progress Analyzer</h2><h3>Requirements</h3><div class="w"><table><tr><th>Requirement</th><th>Where in code</th><th>Checked by</th></tr><tr><td>Ask how many tasks</td><td>get_task_count</td><td>SA02, SA06</td></tr><tr><td>Collect title, category, status</td><td>collect_tasks</td><td>SA01</td></tr><tr><td>Title not empty</td><td>get_title</td><td>SA03</td></tr><tr><td>Only defined categories and statuses</td><td>get_choice</td><td>SA04, SA05</td></tr><tr><td>Suitable data structures</td><td>collect_tasks, analyze_tasks</td><td>SA01</td></tr><tr><td>Summary: totals, categories, percentage, lists</td><td>analyze_tasks, print_report</td><td>SA07–SA10</td></tr><tr><td>Zero tasks and invalid input</td><td>analyze_tasks, get_task_count</td><td>SA02, SA06</td></tr><tr><td>Independent of Program 1</td><td>no import of task_manager</td><td>Code review</td></tr></table></div><h3>Sample run</h3><pre class="t">How many tasks do you want to analyze? 3
-
---- Task 1 of 3 ---
-Task title: Write report
-Category (Study/Work/Personal/Health): Work
-Status (Pending/Completed): Completed
-
---- Task 2 of 3 ---
-Task title: Revise loops
-Category (Study/Work/Personal/Health): Study
-Status (Pending/Completed): Pending
-
---- Task 3 of 3 ---
-Task title: Drink water
-Category (Study/Work/Personal/Health): Health
-Status (Pending/Completed): Pending
-
-========== SUMMARY REPORT ==========
-Total tasks           : 3
-Completed tasks       : 1
-Pending tasks         : 2
-Completion percentage : 33.33%
-
-Tasks per category:
-  Study    : 1
-  Work     : 1
-  Personal : 0
-  Health   : 1
-
-Pending tasks:
-  1. Revise loops
-  2. Drink water
-
-Completed tasks:
-  1. Write report</pre><h3>Test results</h3><div class="w"><table><tr><th>ID</th><th>Type</th><th>Scenario</th><th>Expected</th><th>Result</th></tr><tr><td>SA01</td><td>Valid</td><td>Multiple valid tasks</td><td>Report for 2 tasks</td><td class="ok">✔ Pass</td></tr><tr><td>SA02</td><td>Boundary</td><td>Zero tasks</td><td>0 tasks, 0.00%</td><td class="ok">✔ Pass</td></tr><tr><td>SA03</td><td>Invalid</td><td>Empty title</td><td>Error, then asks again</td><td class="ok">✔ Pass</td></tr><tr><td>SA04</td><td>Invalid</td><td>Invalid category</td><td>Error, then asks again</td><td class="ok">✔ Pass</td></tr><tr><td>SA05</td><td>Invalid</td><td>Invalid status</td><td>Error, then asks again</td><td class="ok">✔ Pass</td></tr><tr><td>SA06</td><td>Invalid</td><td>Count is text or negative</td><td>Both rejected</td><td class="ok">✔ Pass</td></tr><tr><td>SA07</td><td>Boundary</td><td>All completed</td><td>100.00%</td><td class="ok">✔ Pass</td></tr><tr><td>SA08</td><td>Boundary</td><td>All pending</td><td>0.00%</td><td class="ok">✔ Pass</td></tr><tr><td>SA09</td><td>Valid</td><td>Mixed statuses</td><td>33.33%</td><td class="ok">✔ Pass</td></tr><tr><td>SA10</td><td>Valid</td><td>Same category repeated</td><td>Study count is 3</td><td class="ok">✔ Pass</td></tr></table></div><details><summary>Source code: task_summary_analyzer.py</summary><pre>&quot;&quot;&quot;Program 2: Task Summary and Progress Analyzer (works independently of Program 1).&quot;&quot;&quot;
-
-CATEGORIES = (&quot;Study&quot;, &quot;Work&quot;, &quot;Personal&quot;, &quot;Health&quot;)
-STATUSES = (&quot;Pending&quot;, &quot;Completed&quot;)
-
-
-def get_task_count():
-    &quot;&quot;&quot;Ask until the user enters a whole number that is 0 or more.&quot;&quot;&quot;
-    while True:
-        try:
-            count = int(input(&quot;How many tasks do you want to analyze? &quot;).strip())
-        except ValueError:
-            print(&quot;Error: please enter a whole number.&quot;)
-            continue
-        if count &gt;= 0:
-            return count
-        print(&quot;Error: the number cannot be negative.&quot;)
-
-
-def get_title():
-    while True:
-        title = input(&quot;Task title: &quot;).strip()
-        if title:
-            return title
-        print(&quot;Error: title cannot be empty.&quot;)
-
-
-def get_choice(label, options):
-    &quot;&quot;&quot;Accept only one of the defined names (any letter case).&quot;&quot;&quot;
-    while True:
-        value = input(f&quot;{label} ({&#x27;/&#x27;.join(options)}): &quot;).strip().title()
-        if value in options:
-            return value
-        print(f&quot;Error: invalid {label.lower()}.&quot;)
-
-
-def collect_tasks(count):
-    &quot;&quot;&quot;Return a list of task dictionaries.&quot;&quot;&quot;
-    tasks = []
-    for number in range(1, count + 1):
-        print(f&quot;\n--- Task {number} of {count} ---&quot;)
-        tasks.append({&quot;title&quot;: get_title(),
-                      &quot;category&quot;: get_choice(&quot;Category&quot;, CATEGORIES),
-                      &quot;status&quot;: get_choice(&quot;Status&quot;, STATUSES)})
-    return tasks
-
-
-def analyze_tasks(tasks):
-    &quot;&quot;&quot;Calculate and return the summary as a dictionary.&quot;&quot;&quot;
-    completed = [task[&quot;title&quot;] for task in tasks if task[&quot;status&quot;] == &quot;Completed&quot;]
-    pending = [task[&quot;title&quot;] for task in tasks if task[&quot;status&quot;] == &quot;Pending&quot;]
-    category_counts = {category: 0 for category in CATEGORIES}
-    for task in tasks:
-        category_counts[task[&quot;category&quot;]] += 1
-    total = len(tasks)
-    percentage = len(completed) / total * 100 if total else 0.0  # avoid dividing by 0
-    return {&quot;total&quot;: total, &quot;completed&quot;: completed, &quot;pending&quot;: pending,
-            &quot;categories&quot;: category_counts, &quot;percentage&quot;: percentage}
-
-
-def print_list(heading, titles):
-    print(f&quot;\n{heading}:&quot;)
-    if not titles:
-        print(&quot;  None&quot;)
-    for number, title in enumerate(titles, 1):
-        print(f&quot;  {number}. {title}&quot;)
-
-
-def print_report(summary):
-    print(&quot;\n========== SUMMARY REPORT ==========&quot;)
-    if summary[&quot;total&quot;] == 0:
-        print(&quot;No tasks to analyze.&quot;)
-    print(f&quot;Total tasks           : {summary[&#x27;total&#x27;]}&quot;)
-    print(f&quot;Completed tasks       : {len(summary[&#x27;completed&#x27;])}&quot;)
-    print(f&quot;Pending tasks         : {len(summary[&#x27;pending&#x27;])}&quot;)
-    print(f&quot;Completion percentage : {summary[&#x27;percentage&#x27;]:.2f}%&quot;)
-    print(&quot;\nTasks per category:&quot;)
-    for category, count in summary[&quot;categories&quot;].items():
-        print(f&quot;  {category:&lt;9}: {count}&quot;)
-    print_list(&quot;Pending tasks&quot;, summary[&quot;pending&quot;])
-    print_list(&quot;Completed tasks&quot;, summary[&quot;completed&quot;])
-
-
-def main():
-    try:
-        print_report(analyze_tasks(collect_tasks(get_task_count())))
-    except (KeyboardInterrupt, EOFError):
-        print(&quot;\nProgram closed.&quot;)
-
-
-if __name__ == &quot;__main__&quot;:
-    main()
-</pre></details></section></div><section id="sub"><h2>Submission checklist</h2><div class="w"><table><tr><th>Item</th><th>Status</th></tr><tr><td>task_manager.py</td><td>Ready</td></tr><tr><td>task_summary_analyzer.py</td><td>Ready</td></tr><tr><td>README.md</td><td>Ready except email address</td></tr><tr><td>Public GitHub repository python-cli-task-manager</td><td>To do</td></tr><tr><td>Submit URL and 3 files on LMS</td><td>To do</td></tr></table></div></section></body></html>
+/* ---------- Program 2: Summary Analyzer ---------- */
+function makeForms(){
+  const raw=$("count").value.trim(),m=$("anMsg"),box=$("forms");
+  $("report").replaceChildren();box.replaceChildren();
+  if(!/^-?\d+$/.test(raw))return say(m,"Error: please enter a whole number.");
+  if(raw.startsWith("-"))return say(m,"Error: the number cannot be negative.");
+  const n=parseInt(raw,10);if(n>30)return say(m,"Error: please use 30 tasks or fewer in this preview.");
+  say(m,"");if(n===0)return showReport(analyze([]));
+  for(let i=1;i<=n;i++){
+    const r=el("div","row"),t=el("input"),c=el("select"),s=el("select");
+    t.placeholder=`Task ${i} title`;t.setAttribute("aria-label",`Task ${i} title`);t.className="rt";c.className="rc";s.className="rs";
+    c.append(new Option("Category",""),...CATEGORIES.map(x=>new Option(x,x)));s.append(new Option("Status",""),...STATUSES.map(x=>new Option(x,x)));
+    r.append(t,c,s);box.append(r)}
+  const g=el("button","p","Generate report");g.id="genBtn";g.addEventListener("click",generate);box.append(g);
+}
+function generate(){
+  const rows=[...document.querySelectorAll("#forms .row")],list=[];
+  for(let i=0;i<rows.length;i++){
+    const title=rows[i].querySelector(".rt").value.trim(),cat=rows[i].querySelector(".rc").value,st=rows[i].querySelector(".rs").value;
+    if(!title)return say($("anMsg"),`Task ${i+1}: title cannot be empty.`);
+    if(!CATEGORIES.includes(cat))return say($("anMsg"),`Task ${i+1}: please select a valid category.`);
+    if(!STATUSES.includes(st))return say($("anMsg"),`Task ${i+1}: please select a valid status.`);
+    list.push({title,category:cat,status:st})}
+  say($("anMsg"),"");showReport(analyze(list));
+}
+function analyze(list){
+  const completed=list.filter(t=>t.status==="Completed").map(t=>t.title),pending=list.filter(t=>t.status==="Pending").map(t=>t.title);
+  const categories=Object.fromEntries(CATEGORIES.map(c=>[c,0]));list.forEach(t=>categories[t.category]++);
+  return{total:list.length,completed,pending,categories,percentage:list.length?completed.length/list.length*100:0};
+}
+function showReport(s){
+  const r=$("report");r.replaceChildren();r.append(el("h2","","Summary report"));
+  if(!s.total){const n=el("p","empty","No tasks to analyze.");n.id="rNote";r.append(n)}
+  const stats=el("div","stats");
+  [["Total tasks",s.total,"rTotal"],["Completed",s.completed.length,"rDone"],["Pending",s.pending.length,"rPending"],["Completion",s.percentage.toFixed(2)+"%","rPct"]].forEach(([l,v,id])=>{
+    const d=el("div","stat"),b=el("b","",v);b.id=id;d.append(b,el("span","",l));stats.append(d)});
+  r.append(stats,el("h3","","Tasks per category"));
+  CATEGORIES.forEach(c=>{const row=el("div","cr"),tr=el("div","track"),fl=el("div","fill"),n=el("b","",s.categories[c]);
+    fl.style.width=(s.total?s.categories[c]/s.total*100:0)+"%";n.id="cat-"+c;tr.append(fl);row.append(el("span","",c),tr,n);r.append(row)});
+  const two=el("div","two");
+  [["Pending tasks",s.pending],["Completed tasks",s.completed]].forEach(([h,items])=>{
+    const d=el("div"),ol=el("ol");d.append(el("h3","",h));
+    if(!items.length)d.append(el("p","","None"));else{items.forEach(x=>ol.append(el("li","",x)));d.append(ol)}two.append(d)});
+  r.append(two);
+}
+function fillSample(){
+  $("count").value="3";makeForms();
+  const data=[["Write report","Work","Completed"],["Revise loops","Study","Pending"],["Drink water","Health","Pending"]];
+  document.querySelectorAll("#forms .row").forEach((row,i)=>{row.querySelector(".rt").value=data[i][0];row.querySelector(".rc").value=data[i][1];row.querySelector(".rs").value=data[i][2]});
+}
+$("makeBtn").addEventListener("click",makeForms);$("sampleBtn").addEventListener("click",fillSample);
+$("count").addEventListener("keydown",e=>{if(e.key==="Enter")makeForms()});
+</script></body></html>
