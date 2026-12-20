@@ -117,18 +117,18 @@ On macOS or Linux use `python3` if `python` is not found. Follow the on-screen p
 
 </div>
 
-`index.html` is a browser version of both programs, so the project can be shown like a real web app. It needs no installation and no internet connection once opened.
+`index.html` is a browser version of both programs, so the project can be shown like a real mobile-style web app (three rounded phone cards on a gradient background). It needs no installation and no internet connection once opened.
 
-| Tab | What you can do |
+| Screen | What you can do |
 |---|---|
-| Task Manager | Add tasks (title, description, category), search by ID or title, filter by category, mark Pending or Completed, delete, see live counts |
-| Summary Analyzer | Enter a task count, fill in tasks, and get totals, category bars, completion percentage, and pending and completed lists |
-| About | How the web page maps to the Python programs |
+| Task Management card | Add tasks (title, description, category), search by ID or title, filter by category, mark Pending or Completed, delete, see live counts |
+| Reports card (Summary Analyzer) | Enter a task count, fill in tasks, and get totals, category bars, completion percentage, and pending and completed lists |
+| Progress card | Live completion ring, Total/Pending/Completed counts, and a short About note |
 
 ```mermaid
 flowchart LR
-    A[Browser: index.html] --> B[Task Manager tab]
-    A --> C[Summary Analyzer tab]
+    A[Browser: index.html] --> B[Task Management card]
+    A --> C[Reports card]
     B --> D[Validate input]
     C --> D
     D --> E[Update task list in memory]
@@ -385,4 +385,4 @@ Completed tasks:
 ## Author Details
 - **GitHub Username:** komalaslam02
 - **GitHub Repository URL:** https://github.com/komalaslam02/python-cli-task-manager
-- **Email Address:** komalaslamdev@gmaail.com
+- **Email Address:** komalaslamdev@gmail.com
