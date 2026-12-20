@@ -1,71 +1,72 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CLI Task Manager · Web App Preview</title>
-<meta name="claude:search" content="Browser version of the Project Studio CLI Task Manager assignment. Add, search, update, delete and filter tasks, and analyze task progress with a summary report. Looks like a small dark and light themed task tracker.">
+<meta name="claude:search" content="Mobile-app style web preview of the Project Studio CLI Task Manager assignment. Three rounded phone cards on a blue and purple gradient: task management with colorful task cards, a summary analyzer with report bars, and a progress ring. Similar to a modern task and timer app UI.">
 <style>
-:root{--bg:#f8fafc;--card:#fff;--fg:#0f172a;--mut:#64748b;--line:#e2e8f0;--acc:#10b981;--acc2:#047857;--err:#dc2626;--hd:#0f172a;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0b1120;--card:#111a2e;--fg:#e2e8f0;--mut:#94a3b8;--line:#243049;--acc:#34d399;--acc2:#10b981;--err:#f87171;--hd:#020617;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
-header{background:var(--hd);color:#fff;padding:28px 20px 0}.wrap{max-width:1040px;margin:auto}
-h1{margin:0;font-size:28px}header p{margin:4px 0 16px;color:#94a3b8}
-nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:none;border:0;color:#94a3b8;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;border-bottom:3px solid transparent}
-nav button[aria-selected=true]{color:#fff;border-color:#34d399}
-main{padding:20px}.grid{display:grid;grid-template-columns:320px 1fr;gap:18px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}h2{margin:0 0 12px;font-size:18px}
-label{display:block;font-weight:600;margin:10px 0 4px;font-size:13px}
-input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
-textarea{resize:vertical;min-height:70px}button.p,button.s{font:inherit;font-weight:600;border-radius:8px;padding:9px 14px;cursor:pointer;border:1px solid var(--acc2)}
-button.p{background:var(--acc2);color:#fff;margin-top:12px}button.s{background:none;color:var(--fg);border-color:var(--line);padding:5px 10px;font-size:13px}button.s.d{color:var(--err)}
-.msg{min-height:22px;margin-top:10px;font-weight:600;font-size:14px}.msg.ok{color:var(--acc2)}.msg.err{color:var(--err)}
-.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.bar>*{flex:1 1 150px;width:auto}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:600}.chip b{color:var(--acc2);margin-left:6px}
-.task{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;display:grid;gap:4px}.task h3{margin:0;font-size:16px}.task p{margin:0;color:var(--mut)}
-.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}.tag{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--bg);border:1px solid var(--line)}
-.tag.Completed{color:var(--acc2);border-color:var(--acc2)}.tag.Pending{color:#d97706;border-color:#d97706}.sp{flex:1}
-.empty{color:var(--mut);text-align:center;padding:26px 0;font-weight:600}
-.row{display:grid;grid-template-columns:1fr 150px 150px;gap:8px;margin-bottom:8px}@media(max-width:700px){.row{grid-template-columns:1fr}}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.stat{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}.stat b{display:block;font-size:26px;color:var(--acc2)}
-.cr{display:grid;grid-template-columns:90px 1fr 30px;gap:8px;align-items:center;margin:6px 0}.track{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden}.fill{height:100%;background:var(--acc)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.two{grid-template-columns:1fr}}li{margin:2px 0}a{color:var(--acc2)}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}.w{overflow-x:auto}
+:root{--bg1:#bfdbfe;--bg2:#6366f1;--ph:#f5f7ff;--card:#fff;--fg:#1e1b3a;--mut:#64748b;--line:#e3e8f5;--acc:#4f6bed;--acc2:#7c5cf0;--err:#e11d48;--ok:#059669;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg1:#1e293b;--bg2:#4338ca;--ph:#131c33;--card:#1b2646;--fg:#e8ecff;--mut:#9aa7c7;--line:#2a3760;--acc:#7c93ff;--acc2:#a78bfa;--err:#fb7185;--ok:#34d399;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--fg);font:15px/1.45 "Segoe UI",system-ui,Arial,sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2)) fixed}
+.top{text-align:center;color:#fff;padding:26px 16px 4px}.top h1{margin:0;font-size:26px}.top p{margin:4px 0 0;opacity:.85}.top a{color:#fff}
+.stage{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;align-items:flex-start;padding:22px 14px 40px}
+.phone{width:380px;max-width:100%;background:var(--ph);border-radius:38px;padding:24px 20px 26px;box-shadow:0 30px 60px -20px rgba(30,27,90,.55)}
+.bar{display:flex;justify-content:space-between;color:var(--acc);font-size:22px;margin-bottom:6px}h2{margin:0 0 12px;font-size:28px;letter-spacing:-.5px}h3{margin:16px 0 8px;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:14px;margin-bottom:12px}
+label{display:block;font-weight:600;font-size:12px;margin:8px 0 3px;color:var(--mut)}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--ph);color:var(--fg);font:inherit}textarea{resize:vertical;min-height:58px}
+.btn{border:0;border-radius:999px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font:inherit;font-weight:700;padding:10px 20px;cursor:pointer;margin-top:10px}
+.mini{border:0;border-radius:999px;background:rgba(255,255,255,.28);color:#fff;font:inherit;font-weight:600;font-size:12px;padding:4px 12px;cursor:pointer}
+.msg{min-height:20px;margin-top:8px;font-weight:600;font-size:13px}.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}.pill{flex:0 0 auto;border:0;border-radius:999px;padding:8px 16px;background:var(--card);color:var(--fg);font:inherit;font-weight:600;cursor:pointer}.pill.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.task{border-radius:20px;padding:14px 14px 0;margin-bottom:12px;color:#fff;overflow:hidden}.task h4{margin:6px 0 2px;font-size:16px}.task p{margin:0 0 10px;opacity:.92;font-size:14px}
+.row1{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tag{font-size:12px;font-weight:700;background:rgba(255,255,255,.28);border-radius:999px;padding:2px 10px}.sp{flex:1}
+.prog{height:12px;margin:0 -14px;background:rgba(255,255,255,.28)}.prog i{display:block;height:100%;background:rgba(0,0,0,.28)}
+.Study{background:linear-gradient(135deg,#6f86f5,#93a5ff)}.Work{background:linear-gradient(135deg,#9b6cf2,#c0a0ff)}.Personal{background:linear-gradient(135deg,#f59e0b,#fcc84a)}.Health{background:linear-gradient(135deg,#ec5c8a,#fb8a9c)}
+.empty{text-align:center;color:var(--mut);font-weight:600;padding:22px 0}
+.ring{display:block;margin:4px auto 0;width:210px}.ring text{fill:var(--fg);font-weight:800}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.chip{background:var(--ph);border-radius:14px;text-align:center;padding:8px 4px;font-size:12px;color:var(--mut);font-weight:600}.chip b{display:block;font-size:22px;color:var(--fg)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.row .rt{grid-column:1/3}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.stat{background:var(--card);border-radius:16px;padding:10px;text-align:center;color:var(--mut);font-size:12px;font-weight:600}.stat b{display:block;font-size:24px;color:var(--fg)}
+.cr{display:grid;grid-template-columns:72px 1fr 24px;gap:8px;align-items:center;margin:7px 0;font-size:13px}.track{height:14px;background:var(--card);border-radius:8px;overflow:hidden}.fill{height:100%;border-radius:8px}
+li{margin:2px 0}.mut{color:var(--mut);font-size:13px}a{color:var(--acc)}
 </style></head><body>
-<header><div class="wrap"><h1>CLI Task Manager</h1><p>Project Studio · web app preview of both Python programs</p>
-<nav role="tablist"><button role="tab" data-tab="tm" aria-selected="true">Task Manager</button><button role="tab" data-tab="an" aria-selected="false">Summary Analyzer</button><button role="tab" data-tab="ab" aria-selected="false">About</button></nav></div></header>
-<main class="wrap">
-<section id="tab-tm"><div class="grid">
-<div class="card"><h2>Add a new task</h2>
-<label for="title">Task title</label><input id="title" maxlength="80" placeholder="e.g. Complete Python project">
+<div class="top"><h1>CLI Task Manager</h1><p>Project Studio · web preview of both Python programs · <a href="https://github.com/komalaslam02/python-cli-task-manager">GitHub</a></p></div>
+<main class="stage">
+
+<section class="phone" aria-label="Task Management">
+<div class="bar"><span>☰</span><span>⊕</span></div><h2>Task Management</h2>
+<div class="pills" id="pills"><button class="pill on" data-f="All">All</button><button class="pill" data-f="Study">Study</button><button class="pill" data-f="Work">Work</button><button class="pill" data-f="Personal">Personal</button><button class="pill" data-f="Health">Health</button></div>
+<select id="filter" class="vh" aria-label="Filter by category"><option>All</option><option>Study</option><option>Work</option><option>Personal</option><option>Health</option></select>
+<div class="card"><label for="title" style="margin-top:0">Task title</label><input id="title" maxlength="80" placeholder="e.g. Complete Python project">
 <label for="desc">Task description</label><textarea id="desc" placeholder="e.g. Build both programs"></textarea>
 <label for="cat">Category</label><select id="cat"><option value="">Select category</option><option>Study</option><option>Work</option><option>Personal</option><option>Health</option></select>
-<button class="p" id="addBtn">Add task</button><div class="msg" id="tmMsg" role="status"></div></div>
-<div class="card"><h2>Your tasks</h2>
-<div class="chips"><span class="chip">Total<b id="cTotal">0</b></span><span class="chip">Pending<b id="cPending">0</b></span><span class="chip">Completed<b id="cDone">0</b></span></div>
-<div class="bar"><input id="search" placeholder="Search by task ID or title" aria-label="Search"><select id="filter" aria-label="Filter by category"><option>All</option><option>Study</option><option>Work</option><option>Personal</option><option>Health</option></select></div>
-<div id="list"></div></div></div></section>
+<button class="btn" id="addBtn">Add task</button><div class="msg" id="tmMsg" role="status"></div></div>
+<input id="search" placeholder="Search by task ID or title" aria-label="Search" style="margin-bottom:12px;border-radius:999px">
+<div id="list"></div></section>
 
-<section id="tab-an" hidden><div class="card"><h2>Task Summary and Progress Analyzer</h2>
-<p style="margin-top:0;color:var(--mut)">Works on its own: it collects its own tasks and does not use the Task Manager tab.</p>
-<div class="bar"><input id="count" inputmode="numeric" placeholder="How many tasks do you want to analyze?" aria-label="Number of tasks"><button class="p" id="makeBtn" style="margin:0;flex:0 0 auto">Create task forms</button><button class="s" id="sampleBtn" style="flex:0 0 auto">Fill sample data</button></div>
-<div id="forms"></div><div class="msg" id="anMsg" role="status"></div><div id="report"></div></div></section>
+<section class="phone" aria-label="Summary Analyzer">
+<div class="bar"><span>☰</span><span>⊜</span></div><h2>Reports</h2>
+<p class="mut" style="margin:-6px 0 10px">Task Summary and Progress Analyzer. It collects its own tasks, separate from the Task Management card.</p>
+<div class="card"><input id="count" inputmode="numeric" placeholder="How many tasks to analyze?" aria-label="Number of tasks">
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="makeBtn">Create forms</button><button class="btn" id="sampleBtn" style="background:var(--card);color:var(--acc);border:1px solid var(--line)">Fill sample</button></div>
+<div id="forms" style="margin-top:12px"></div><div class="msg" id="anMsg" role="status"></div></div>
+<div id="report"></div></section>
 
-<section id="tab-ab" hidden><div class="card"><h2>About this preview</h2>
-<p>This page is a browser version of the two Python programs submitted for Project Studio. It follows the same rules: unique task IDs that are never reused, a fixed list of categories and statuses, no empty titles or descriptions, and the same summary calculations. Data stays in the page and is cleared on refresh, like the command-line programs.</p>
-<p>The assessed work is the Python files <code>task_manager.py</code> and <code>task_summary_analyzer.py</code>. Test results are in the README.</p>
-<div class="w"><table><tr><th>Python program</th><th>Web preview</th></tr>
-<tr><td>Add task, unique ID, Pending</td><td>Task Manager: Add task</td></tr><tr><td>Display, search, filter</td><td>Task list, search box, category filter</td></tr>
-<tr><td>Update status, delete</td><td>Buttons on each task</td></tr><tr><td>Count tasks</td><td>Total, Pending, Completed chips</td></tr>
-<tr><td>Program 2 report</td><td>Summary Analyzer tab</td></tr></table></div>
-<p><a href="https://github.com/komalaslam02/python-cli-task-manager">View the GitHub repository</a></p></div></section>
+<section class="phone" aria-label="Progress">
+<div class="bar"><span>☰</span><span>⊕</span></div><h2>Progress</h2>
+<div class="card"><svg class="ring" viewBox="0 0 200 200" role="img" aria-label="Completion ring"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cf0"/><stop offset="1" stop-color="#2f9bf0"/></linearGradient></defs>
+<circle cx="100" cy="100" r="70" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="ringArc" cx="100" cy="100" r="70" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 440" transform="rotate(-90 100 100)"/>
+<text id="ringPct" x="100" y="108" text-anchor="middle" font-size="38">0%</text><text x="100" y="132" text-anchor="middle" font-size="12" style="font-weight:600;fill:var(--mut)">tasks completed</text></svg>
+<div class="chips"><div class="chip">Total<b id="cTotal">0</b></div><div class="chip">Pending<b id="cPending">0</b></div><div class="chip">Completed<b id="cDone">0</b></div></div></div>
+<h3>About</h3><div class="card mut">A browser version of the two Python programs: unique task IDs that are never reused, fixed categories and statuses, no empty titles, and the same summary maths. Data stays in this page and clears on refresh. The assessed work is <code>task_manager.py</code> and <code>task_summary_analyzer.py</code>.</div></section>
 </main>
 <script>
 const CATEGORIES=["Study","Work","Personal","Health"],STATUSES=["Pending","Completed"];
+const GRAD={Study:"linear-gradient(90deg,#6f86f5,#93a5ff)",Work:"linear-gradient(90deg,#9b6cf2,#c0a0ff)",Personal:"linear-gradient(90deg,#f59e0b,#fcc84a)",Health:"linear-gradient(90deg,#ec5c8a,#fb8a9c)"};
 let tasks=[],nextId=1;
 const $=id=>document.getElementById(id);
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function say(node,msg,ok){node.textContent=msg;node.className="msg "+(msg?(ok?"ok":"err"):"")}
-
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
-  ["tm","an","ab"].forEach(t=>$("tab-"+t).hidden=t!==b.dataset.tab)}));
 
 /* ---------- Program 1: Task Manager ---------- */
 function addTask(){
@@ -80,19 +81,23 @@ function addTask(){
 function setStatus(t){t.status=t.status==="Pending"?"Completed":"Pending";say($("tmMsg"),`Task ${t.id} status updated to ${t.status}.`,true);render()}
 function removeTask(t){tasks=tasks.filter(x=>x!==t);say($("tmMsg"),`Task ${t.id} '${t.title}' deleted successfully.`,true);render()}
 function render(){
-  const q=$("search").value.trim().toLowerCase(),f=$("filter").value,list=$("list"),done=tasks.filter(t=>t.status==="Completed").length;
+  const q=$("search").value.trim().toLowerCase(),f=$("filter").value,list=$("list"),done=tasks.filter(t=>t.status==="Completed").length,pct=tasks.length?done/tasks.length*100:0;
   $("cTotal").textContent=tasks.length;$("cDone").textContent=done;$("cPending").textContent=tasks.length-done;
+  $("ringPct").textContent=Math.round(pct)+"%";$("ringArc").setAttribute("stroke-dasharray",`${pct*4.396} 440`);
+  document.querySelectorAll(".pill").forEach(p=>p.classList.toggle("on",p.dataset.f===f));
   const shown=tasks.filter(t=>(f==="All"||t.category===f)&&(!q||String(t.id)===q||t.title.toLowerCase().includes(q)));
   list.replaceChildren();
   if(!shown.length){list.append(el("div","empty",!tasks.length?"No tasks available.":q?"Task not found.":`No tasks found in ${f}.`));return}
   shown.forEach(t=>{
-    const c=el("div","task"),meta=el("div","meta"),next=t.status==="Pending"?"Completed":"Pending";
-    const upd=el("button","s",`Mark ${next}`),del=el("button","s d","Delete");
+    const c=el("div","task "+t.category),r=el("div","row1"),next=t.status==="Pending"?"Completed":"Pending",p=el("div","prog"),i=el("i");
+    const upd=el("button","mini",`Mark ${next}`),del=el("button","mini","Delete");
     upd.addEventListener("click",()=>setStatus(t));del.addEventListener("click",()=>removeTask(t));
-    meta.append(el("span","tag","ID "+t.id),el("span","tag",t.category),el("span","tag "+t.status,t.status),el("span","sp"),upd,del);
-    c.append(el("h3","",t.title),el("p","",t.description),meta);list.append(c)});
+    r.append(el("span","tag","ID "+t.id),el("span","tag",t.category),el("span","tag",t.status),el("span","sp"),upd,del);
+    i.style.width=t.status==="Completed"?"100%":"0%";p.append(i);
+    c.append(r,el("h4","",t.title),el("p","",t.description),p);list.append(c)});
 }
-$("addBtn").addEventListener("click",addTask);$("search").addEventListener("input",render);$("filter").addEventListener("change",render);render();
+$("addBtn").addEventListener("click",addTask);$("search").addEventListener("input",render);$("filter").addEventListener("change",render);
+document.querySelectorAll(".pill").forEach(p=>p.addEventListener("click",()=>{$("filter").value=p.dataset.f;render()}));render();
 
 /* ---------- Program 2: Summary Analyzer ---------- */
 function makeForms(){
@@ -107,7 +112,7 @@ function makeForms(){
     t.placeholder=`Task ${i} title`;t.setAttribute("aria-label",`Task ${i} title`);t.className="rt";c.className="rc";s.className="rs";
     c.append(new Option("Category",""),...CATEGORIES.map(x=>new Option(x,x)));s.append(new Option("Status",""),...STATUSES.map(x=>new Option(x,x)));
     r.append(t,c,s);box.append(r)}
-  const g=el("button","p","Generate report");g.id="genBtn";g.addEventListener("click",generate);box.append(g);
+  const g=el("button","btn","Generate report");g.id="genBtn";g.addEventListener("click",generate);box.append(g);
 }
 function generate(){
   const rows=[...document.querySelectorAll("#forms .row")],list=[];
@@ -125,19 +130,19 @@ function analyze(list){
   return{total:list.length,completed,pending,categories,percentage:list.length?completed.length/list.length*100:0};
 }
 function showReport(s){
-  const r=$("report");r.replaceChildren();r.append(el("h2","","Summary report"));
+  const r=$("report");r.replaceChildren();r.append(el("h3","","Summary report"));
   if(!s.total){const n=el("p","empty","No tasks to analyze.");n.id="rNote";r.append(n)}
   const stats=el("div","stats");
   [["Total tasks",s.total,"rTotal"],["Completed",s.completed.length,"rDone"],["Pending",s.pending.length,"rPending"],["Completion",s.percentage.toFixed(2)+"%","rPct"]].forEach(([l,v,id])=>{
     const d=el("div","stat"),b=el("b","",v);b.id=id;d.append(b,el("span","",l));stats.append(d)});
-  r.append(stats,el("h3","","Tasks per category"));
+  const cats=el("div","card");cats.append(el("b","","Tasks per category"));
   CATEGORIES.forEach(c=>{const row=el("div","cr"),tr=el("div","track"),fl=el("div","fill"),n=el("b","",s.categories[c]);
-    fl.style.width=(s.total?s.categories[c]/s.total*100:0)+"%";n.id="cat-"+c;tr.append(fl);row.append(el("span","",c),tr,n);r.append(row)});
-  const two=el("div","two");
+    fl.style.width=(s.total?s.categories[c]/s.total*100:0)+"%";fl.style.background=GRAD[c];n.id="cat-"+c;tr.append(fl);row.append(el("span","",c),tr,n);cats.append(row)});
+  const lists=el("div","card");
   [["Pending tasks",s.pending],["Completed tasks",s.completed]].forEach(([h,items])=>{
-    const d=el("div"),ol=el("ol");d.append(el("h3","",h));
-    if(!items.length)d.append(el("p","","None"));else{items.forEach(x=>ol.append(el("li","",x)));d.append(ol)}two.append(d)});
-  r.append(two);
+    const d=el("div"),ol=el("ol");d.append(el("b","",h));ol.style.margin="6px 0 10px";
+    if(!items.length)d.append(el("div","mut","None"));else{items.forEach(x=>ol.append(el("li","",x)));d.append(ol)}lists.append(d)});
+  r.append(stats,cats,lists);
 }
 function fillSample(){
   $("count").value="3";makeForms();
