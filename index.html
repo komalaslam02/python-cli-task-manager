@@ -1,154 +1,116 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CLI Task Manager · Web App Preview</title>
-<meta name="claude:search" content="Mobile-app style web preview of the Project Studio CLI Task Manager assignment. Three rounded phone cards on a blue and purple gradient: task management with colorful task cards, a summary analyzer with report bars, and a progress ring. Similar to a modern task and timer app UI.">
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taskly · CLI Task Manager Dashboard</title>
+<meta name="description" content="A modern web dashboard for the CLI Task Manager and independent Task Summary Analyzer project.">
 <style>
-:root{--bg1:#bfdbfe;--bg2:#6366f1;--ph:#f5f7ff;--card:#fff;--fg:#1e1b3a;--mut:#64748b;--line:#e3e8f5;--acc:#4f6bed;--acc2:#7c5cf0;--err:#e11d48;--ok:#059669;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg1:#1e293b;--bg2:#4338ca;--ph:#131c33;--card:#1b2646;--fg:#e8ecff;--mut:#9aa7c7;--line:#2a3760;--acc:#7c93ff;--acc2:#a78bfa;--err:#fb7185;--ok:#34d399;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--fg);font:15px/1.45 "Segoe UI",system-ui,Arial,sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2)) fixed}
-.top{text-align:center;color:#fff;padding:26px 16px 4px}.top h1{margin:0;font-size:26px}.top p{margin:4px 0 0;opacity:.85}.top a{color:#fff}
-.stage{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;align-items:flex-start;padding:22px 14px 40px}
-.phone{width:380px;max-width:100%;background:var(--ph);border-radius:38px;padding:24px 20px 26px;box-shadow:0 30px 60px -20px rgba(30,27,90,.55)}
-.bar{display:flex;justify-content:space-between;color:var(--acc);font-size:22px;margin-bottom:6px}h2{margin:0 0 12px;font-size:28px;letter-spacing:-.5px}h3{margin:16px 0 8px;font-size:17px}
-.card{background:var(--card);border-radius:20px;padding:14px;margin-bottom:12px}
-label{display:block;font-weight:600;font-size:12px;margin:8px 0 3px;color:var(--mut)}
-input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--ph);color:var(--fg);font:inherit}textarea{resize:vertical;min-height:58px}
-.btn{border:0;border-radius:999px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font:inherit;font-weight:700;padding:10px 20px;cursor:pointer;margin-top:10px}
-.mini{border:0;border-radius:999px;background:rgba(255,255,255,.28);color:#fff;font:inherit;font-weight:600;font-size:12px;padding:4px 12px;cursor:pointer}
-.msg{min-height:20px;margin-top:8px;font-weight:600;font-size:13px}.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
-.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}.pill{flex:0 0 auto;border:0;border-radius:999px;padding:8px 16px;background:var(--card);color:var(--fg);font:inherit;font-weight:600;cursor:pointer}.pill.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.task{border-radius:20px;padding:14px 14px 0;margin-bottom:12px;color:#fff;overflow:hidden}.task h4{margin:6px 0 2px;font-size:16px}.task p{margin:0 0 10px;opacity:.92;font-size:14px}
-.row1{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tag{font-size:12px;font-weight:700;background:rgba(255,255,255,.28);border-radius:999px;padding:2px 10px}.sp{flex:1}
-.prog{height:12px;margin:0 -14px;background:rgba(255,255,255,.28)}.prog i{display:block;height:100%;background:rgba(0,0,0,.28)}
-.Study{background:linear-gradient(135deg,#6f86f5,#93a5ff)}.Work{background:linear-gradient(135deg,#9b6cf2,#c0a0ff)}.Personal{background:linear-gradient(135deg,#f59e0b,#fcc84a)}.Health{background:linear-gradient(135deg,#ec5c8a,#fb8a9c)}
-.empty{text-align:center;color:var(--mut);font-weight:600;padding:22px 0}
-.ring{display:block;margin:4px auto 0;width:210px}.ring text{fill:var(--fg);font-weight:800}
-.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.chip{background:var(--ph);border-radius:14px;text-align:center;padding:8px 4px;font-size:12px;color:var(--mut);font-weight:600}.chip b{display:block;font-size:22px;color:var(--fg)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.row .rt{grid-column:1/3}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.stat{background:var(--card);border-radius:16px;padding:10px;text-align:center;color:var(--mut);font-size:12px;font-weight:600}.stat b{display:block;font-size:24px;color:var(--fg)}
-.cr{display:grid;grid-template-columns:72px 1fr 24px;gap:8px;align-items:center;margin:7px 0;font-size:13px}.track{height:14px;background:var(--card);border-radius:8px;overflow:hidden}.fill{height:100%;border-radius:8px}
-li{margin:2px 0}.mut{color:var(--mut);font-size:13px}a{color:var(--acc)}
-</style></head><body>
-<div class="top"><h1>CLI Task Manager</h1><p>Project Studio · web preview of both Python programs · <a href="https://github.com/komalaslam02/python-cli-task-manager">GitHub</a></p></div>
-<main class="stage">
-
-<section class="phone" aria-label="Task Management">
-<div class="bar"><span>☰</span><span>⊕</span></div><h2>Task Management</h2>
-<div class="pills" id="pills"><button class="pill on" data-f="All">All</button><button class="pill" data-f="Study">Study</button><button class="pill" data-f="Work">Work</button><button class="pill" data-f="Personal">Personal</button><button class="pill" data-f="Health">Health</button></div>
-<select id="filter" class="vh" aria-label="Filter by category"><option>All</option><option>Study</option><option>Work</option><option>Personal</option><option>Health</option></select>
-<div class="card"><label for="title" style="margin-top:0">Task title</label><input id="title" maxlength="80" placeholder="e.g. Complete Python project">
-<label for="desc">Task description</label><textarea id="desc" placeholder="e.g. Build both programs"></textarea>
-<label for="cat">Category</label><select id="cat"><option value="">Select category</option><option>Study</option><option>Work</option><option>Personal</option><option>Health</option></select>
-<button class="btn" id="addBtn">Add task</button><div class="msg" id="tmMsg" role="status"></div></div>
-<input id="search" placeholder="Search by task ID or title" aria-label="Search" style="margin-bottom:12px;border-radius:999px">
-<div id="list"></div></section>
-
-<section class="phone" aria-label="Summary Analyzer">
-<div class="bar"><span>☰</span><span>⊜</span></div><h2>Reports</h2>
-<p class="mut" style="margin:-6px 0 10px">Task Summary and Progress Analyzer. It collects its own tasks, separate from the Task Management card.</p>
-<div class="card"><input id="count" inputmode="numeric" placeholder="How many tasks to analyze?" aria-label="Number of tasks">
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="makeBtn">Create forms</button><button class="btn" id="sampleBtn" style="background:var(--card);color:var(--acc);border:1px solid var(--line)">Fill sample</button></div>
-<div id="forms" style="margin-top:12px"></div><div class="msg" id="anMsg" role="status"></div></div>
-<div id="report"></div></section>
-
-<section class="phone" aria-label="Progress">
-<div class="bar"><span>☰</span><span>⊕</span></div><h2>Progress</h2>
-<div class="card"><svg class="ring" viewBox="0 0 200 200" role="img" aria-label="Completion ring"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cf0"/><stop offset="1" stop-color="#2f9bf0"/></linearGradient></defs>
-<circle cx="100" cy="100" r="70" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="ringArc" cx="100" cy="100" r="70" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 440" transform="rotate(-90 100 100)"/>
-<text id="ringPct" x="100" y="108" text-anchor="middle" font-size="38">0%</text><text x="100" y="132" text-anchor="middle" font-size="12" style="font-weight:600;fill:var(--mut)">tasks completed</text></svg>
-<div class="chips"><div class="chip">Total<b id="cTotal">0</b></div><div class="chip">Pending<b id="cPending">0</b></div><div class="chip">Completed<b id="cDone">0</b></div></div></div>
-<h3>About</h3><div class="card mut">A browser version of the two Python programs: unique task IDs that are never reused, fixed categories and statuses, no empty titles, and the same summary maths. Data stays in this page and clears on refresh. The assessed work is <code>task_manager.py</code> and <code>task_summary_analyzer.py</code>.</div></section>
+:root{--bg:#f5f6fc;--surface:#fff;--surface2:#fafaff;--ink:#20233a;--muted:#858aa3;--line:#eceef6;--purple:#7563df;--purple2:#9a83f4;--green:#46b88a;--amber:#e9b64d;--pink:#e77f9d;--blue:#6b9fe8;--shadow:0 8px 28px rgba(48,43,99,.07);--sidebar:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,"Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:238px minmax(0,1fr)}
+.sidebar{background:var(--sidebar);border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:11px;padding:0 8px;font-size:20px;font-weight:800;letter-spacing:-.6px}.brand-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#8d7af1,#6252cf);color:white;display:grid;place-items:center;box-shadow:0 5px 12px #7968dc55;font-size:20px}.brand span:last-child{color:#7161d8}.nav-label{font-size:10px;letter-spacing:1.4px;font-weight:800;color:#a2a5b7;padding:0 12px;margin-bottom:-16px}.nav{display:grid;gap:6px}.nav a{display:flex;align-items:center;gap:13px;text-decoration:none;color:#70758f;padding:12px 13px;border-radius:12px;font-weight:600;transition:.2s}.nav a:hover,.nav a.active{background:#f0edff;color:#6c5bd4}.nav .ico{width:20px;text-align:center;font-size:17px}.sidebar-bottom{margin-top:auto}.upgrade{background:linear-gradient(145deg,#f3f0ff,#ebe7ff);border:1px solid #e8e2ff;border-radius:17px;padding:17px 14px;text-align:center}.upgrade .star{font-size:29px}.upgrade b{display:block;margin:5px 0}.upgrade p{font-size:11px;color:#85809f;margin:5px 0 12px}.upgrade button{border:0;border-radius:9px;padding:9px 14px;color:white;background:linear-gradient(90deg,#7867df,#9b82ed);font-weight:700;font-size:12px}.collapse{margin-top:16px;color:#999db0;font-size:12px;padding:8px 12px}
+.main{min-width:0;padding:25px 30px 42px;max-width:1700px;width:100%;margin:auto}.topbar{display:flex;align-items:center;gap:18px;margin-bottom:25px}.searchbox{height:45px;max-width:470px;flex:1;position:relative}.searchbox span{position:absolute;left:15px;top:11px;color:#9da1b2;font-size:17px}.searchbox input{width:100%;height:100%;border:1px solid var(--line);background:var(--surface);border-radius:13px;padding:0 15px 0 43px;outline:none;box-shadow:0 3px 12px #28204b08}.searchbox input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:#a99bf1;box-shadow:0 0 0 3px #8d7af122}.top-spacer{flex:1}.icon-btn{border:1px solid var(--line);background:var(--surface);width:42px;height:42px;border-radius:12px;color:#777b91;font-size:17px}.profile{display:flex;align-items:center;gap:10px;padding-left:13px;border-left:1px solid var(--line)}.avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:#f4dfd2;font-size:21px}.profile b{display:block;font-size:12px}.profile small{color:var(--muted);font-size:10px}.welcome{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:15px}.welcome h1{font-size:24px;letter-spacing:-.7px;margin:0 0 4px}.welcome p{margin:0;color:var(--muted);font-size:13px}.primary{border:0;border-radius:11px;background:linear-gradient(110deg,#7564df,#9279ed);color:white;padding:11px 17px;font-weight:700;box-shadow:0 5px 12px #7968dc33}.primary:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:19px}.stat-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 17px;box-shadow:var(--shadow);display:flex;align-items:center;gap:13px;min-width:0}.stat-icon{width:47px;height:47px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none}.purple{background:#eeeaff;color:#7967de}.green{background:#e5f7ef;color:#39a77b}.amber{background:#fff4d9;color:#d4a43c}.pink{background:#ffe9ef;color:#df7594}.stat-meta{min-width:0}.stat-meta small{display:block;color:var(--muted);font-size:11px;font-weight:600}.stat-meta strong{display:block;font-size:25px;line-height:1.25;margin:2px 0}.stat-meta em{font-style:normal;font-size:10px;color:#44a77f}
+.content-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(275px,.85fr);gap:18px;align-items:start}.panel{background:var(--surface);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);padding:18px;margin-bottom:18px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.panel-head h2{font-size:15px;margin:0;letter-spacing:-.2px}.subtle{color:var(--muted);font-size:11px}.tabs{display:flex;gap:17px;border-bottom:1px solid var(--line);margin-bottom:12px;overflow:auto}.tab{background:none;border:0;color:#9699aa;padding:8px 2px 10px;font-size:11px;font-weight:700;white-space:nowrap;border-bottom:2px solid transparent}.tab.active{color:#7160d7;border-color:#7867df}.table-tools{display:flex;align-items:center;gap:8px}.select-small{border:1px solid var(--line);background:#fff;color:#73778d;border-radius:9px;padding:8px 10px;font-size:11px;max-width:150px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:570px}th{text-align:left;color:#a0a3b2;font-size:10px;font-weight:700;padding:10px 9px;border-bottom:1px solid var(--line)}td{padding:13px 9px;border-bottom:1px solid #f0f1f7;font-size:11px}tbody tr:last-child td{border-bottom:0}.task-name{font-weight:700;font-size:12px}.task-id{color:#a0a3b4;font-size:10px;margin-top:3px}.category{display:inline-flex;padding:4px 9px;border-radius:20px;font-size:10px;font-weight:700}.cat-Study{background:#eeeaff;color:#7562d7}.cat-Work{background:#eaf2ff;color:#5b8fd5}.cat-Personal{background:#fff3db;color:#c28c2f}.cat-Health{background:#ffeaf0;color:#d66c8b}.status{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.status-Pending{color:#d5a33c}.status-Completed{color:#36a67b}.actions{display:flex;gap:5px}.action{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 7px;color:#777b90;font-size:10px}.action:hover{background:#f3f0ff;color:#6e5bd5}.empty{text-align:center;color:#9a9daf;padding:28px 8px;font-size:12px}
+.right-col .panel{padding:17px}.progress-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin:8px 0}.progress-top strong{font-size:18px}.progress-track,.bar-track{height:9px;background:#f0f1f6;border-radius:20px;overflow:hidden}.progress-fill{height:100%;background:linear-gradient(90deg,#66c99d,#42ad86);border-radius:20px;transition:width .3s}.category-row{display:grid;grid-template-columns:70px 1fr 24px;align-items:center;gap:9px;margin:13px 0;font-size:11px;color:#777b91}.bar-track{height:8px}.bar-fill{height:100%;border-radius:20px}.bar-Study{background:#8a79e8}.bar-Work{background:#75a7e8}.bar-Personal{background:#eabb59}.bar-Health{background:#e88ba6}.category-row b{text-align:right;color:#454961}.recent-list{display:grid;gap:11px}.recent-item{display:flex;gap:10px;align-items:center}.recent-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#f0edff;color:#7968dc}.recent-item b{display:block;font-size:11px}.recent-item small{color:var(--muted);font-size:10px}.recent-status{margin-left:auto;font-size:9px;color:#8e91a4}
+.lower-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}.chart-area{height:160px;display:flex;align-items:end;gap:15px;padding:12px 5px 0;border-bottom:1px solid var(--line)}.chart-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}.chart-bar{width:min(35px,75%);min-height:3px;border-radius:7px 7px 0 0;background:linear-gradient(180deg,#a18ff1,#7161d7)}.chart-col span{font-size:9px;color:#9a9daf}.donut-wrap{display:flex;align-items:center;justify-content:center;gap:22px;padding:8px 0}.donut{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#e88ba6 0 33%,#eabb59 33% 75%,#70c9a2 75% 100%);position:relative}.donut:after{content:"";position:absolute;width:79px;height:79px;border-radius:50%;background:white}.donut-center{z-index:1;text-align:center}.donut-center b{display:block;font-size:21px}.donut-center small{font-size:9px;color:var(--muted)}.legend{display:grid;gap:10px}.legend div{display:grid;grid-template-columns:8px 1fr auto;gap:7px;align-items:center;font-size:10px;color:#85899e}.legend i{width:8px;height:8px;border-radius:50%}.legend b{color:#555970}
+.section{scroll-margin-top:20px}.hidden{display:none!important}.modal-backdrop{position:fixed;inset:0;background:#17152c66;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-backdrop.open{display:flex}.modal{background:white;border-radius:18px;padding:22px;width:min(480px,100%);box-shadow:0 20px 60px #17152c33}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-head h2{font-size:17px;margin:0}.close{border:0;background:#f3f3f8;border-radius:9px;width:32px;height:32px}.field{margin:12px 0}.field label{display:block;font-size:11px;font-weight:700;color:#777b91;margin-bottom:5px}.field input,.field select,.field textarea,.analyzer-input{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;outline:none;background:#fff;color:var(--ink)}.field textarea{min-height:75px;resize:vertical}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.secondary{border:1px solid var(--line);background:white;color:#777b91;border-radius:10px;padding:10px 14px;font-weight:600}.message{font-size:11px;min-height:16px;margin-top:8px}.message.ok{color:#23966b}.message.err{color:#d34c6d}
+.analyzer-grid{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.2fr);gap:16px}.analyzer-form{background:#fafaff;border:1px solid var(--line);border-radius:13px;padding:15px}.analyzer-form h3{font-size:13px;margin:0 0 10px}.analyzer-rows{display:grid;gap:9px;margin-top:12px}.analyzer-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}.analyzer-row input{grid-column:1/3}.analyzer-row input,.analyzer-row select{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px;font-size:11px;background:white}.report-box{border:1px solid var(--line);border-radius:13px;padding:15px;min-height:150px}.report-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.report-stat{background:#f7f6ff;border-radius:10px;padding:10px;text-align:center}.report-stat b{display:block;font-size:19px}.report-stat small{font-size:9px;color:var(--muted)}.report-lists{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.report-lists h4{font-size:11px;margin:0 0 5px}.report-lists ul{padding-left:17px;margin:0;color:#777b91;font-size:10px}.report-lists li{margin:4px 0}.settings-note{background:#fafaff;border:1px solid var(--line);border-radius:12px;padding:14px;color:#7e8298;font-size:12px}.toast{position:fixed;bottom:20px;right:22px;background:#272440;color:white;border-radius:10px;padding:11px 15px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:20}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1150px){.app{grid-template-columns:205px minmax(0,1fr)}.main{padding:22px 20px}.stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr)}}
+@media(max-width:850px){.app{grid-template-columns:72px minmax(0,1fr)}.sidebar{padding:20px 10px;align-items:center}.brand{padding:0}.brand>span:last-child,.nav-label,.nav a .nav-text,.upgrade,.collapse{display:none}.nav{width:100%}.nav a{justify-content:center;padding:12px 4px}.nav .ico{font-size:19px}.sidebar-bottom{display:none}.content-grid{grid-template-columns:1fr}.right-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.right-col .panel{margin-bottom:0}.lower-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.main{padding:16px 12px 30px}.topbar{gap:8px;margin-bottom:18px}.searchbox{max-width:none}.profile>div:last-child{display:none}.profile{padding-left:8px}.welcome{align-items:flex-start}.welcome h1{font-size:20px}.welcome .primary{padding:9px 11px;font-size:11px;white-space:nowrap}.stats{gap:9px}.stat-card{padding:12px 10px;gap:9px}.stat-icon{width:37px;height:37px;font-size:18px}.stat-meta strong{font-size:21px}.stat-meta small{font-size:10px}.panel{padding:14px}.panel-head{align-items:flex-start}.table-tools{flex-wrap:wrap;justify-content:flex-end}.right-col{grid-template-columns:1fr}.lower-grid{grid-template-columns:1fr}.analyzer-grid{grid-template-columns:1fr}.report-stats{grid-template-columns:repeat(2,1fr)}.donut-wrap{justify-content:space-around}.report-lists{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark">✓</span><span>Taskly</span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <a class="active" href="#dashboard" data-nav="dashboard"><span class="ico">▦</span><span class="nav-text">Dashboard</span></a>
+    <a href="#tasks" data-nav="tasks"><span class="ico">☷</span><span class="nav-text">Task Management</span></a>
+    <a href="#analyzer" data-nav="analyzer"><span class="ico">▤</span><span class="nav-text">Reports & Analyzer</span></a>
+    <a href="#progress" data-nav="progress"><span class="ico">◔</span><span class="nav-text">Progress</span></a>
+  </nav>
+  <div class="nav-label">PREFERENCES</div>
+  <nav class="nav"><a href="#settings" data-nav="settings"><span class="ico">⚙</span><span class="nav-text">Settings</span></a></nav>
+  <div class="sidebar-bottom"><div class="upgrade"><div class="star">✦</div><b>Stay on track!</b><p>Organize your tasks and celebrate every completed goal.</p><button onclick="document.querySelector('#tasks').scrollIntoView({behavior:'smooth'})">View my tasks</button></div><div class="collapse">‹ &nbsp; Workspace</div></div>
+</aside>
+<main class="main" id="dashboard">
+  <header class="topbar">
+    <div class="searchbox"><span>⌕</span><input id="globalSearch" placeholder="Search tasks by ID or title..." aria-label="Search tasks"></div>
+    <div class="top-spacer"></div><button class="icon-btn" title="Notifications" aria-label="Notifications">♧</button>
+    <div class="profile"><div class="avatar">👩🏻‍💻</div><div><b>Task Manager</b><small>Project Studio</small></div></div>
+  </header>
+  <section class="welcome"><div><h1>Good day! 👋</h1><p>Here's an overview of your tasks and productivity.</p></div><button class="primary" id="openAdd">＋ &nbsp; New Task</button></section>
+  <section class="stats" aria-label="Task statistics">
+    <div class="stat-card"><div class="stat-icon purple">▤</div><div class="stat-meta"><small>Total Tasks</small><strong id="totalCount">0</strong><em>All tasks in manager</em></div></div>
+    <div class="stat-card"><div class="stat-icon green">✓</div><div class="stat-meta"><small>Completed</small><strong id="doneCount">0</strong><em>Successfully finished</em></div></div>
+    <div class="stat-card"><div class="stat-icon amber">◷</div><div class="stat-meta"><small>Pending</small><strong id="pendingCount">0</strong><em>Waiting to be done</em></div></div>
+    <div class="stat-card"><div class="stat-icon pink">▣</div><div class="stat-meta"><small>Categories</small><strong>4</strong><em>Available task groups</em></div></div>
+  </section>
+  <div class="content-grid">
+    <div class="left-col">
+      <section class="panel section" id="tasks">
+        <div class="panel-head"><div><h2>My Tasks</h2><div class="subtle">Manage, search and update your task list</div></div><div class="table-tools"><select class="select-small" id="categoryFilter" aria-label="Filter category"><option value="All">All categories</option><option>Study</option><option>Work</option><option>Personal</option><option>Health</option></select><select class="select-small" id="statusFilter" aria-label="Filter status"><option value="All">All statuses</option><option>Pending</option><option>Completed</option></select></div></div>
+        <div class="tabs" id="categoryTabs"><button class="tab active" data-cat="All">All tasks</button><button class="tab" data-cat="Study">Study</button><button class="tab" data-cat="Work">Work</button><button class="tab" data-cat="Personal">Personal</button><button class="tab" data-cat="Health">Health</button></div>
+        <div class="table-wrap"><table><thead><tr><th>TASK</th><th>CATEGORY</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="taskRows"></tbody></table><div class="empty" id="emptyTasks">No tasks available. Add your first task to get started.</div></div>
+        <div class="message" id="taskMessage" role="status"></div>
+      </section>
+      <div class="lower-grid">
+        <section class="panel"><div class="panel-head"><div><h2>Tasks Overview</h2><div class="subtle">Current task status</div></div><span class="subtle">Live data</span></div><div class="chart-area" id="overviewBars"><div class="empty" style="width:100%">Your task overview will appear here.</div></div></section>
+        <section class="panel"><div class="panel-head"><div><h2>Tasks by Category</h2><div class="subtle">Distribution across groups</div></div></div><div class="donut-wrap"><div class="donut" id="categoryDonut"><div class="donut-center"><b id="donutTotal">0</b><small>total tasks</small></div></div><div class="legend" id="categoryLegend"></div></div></section>
+      </div>
+      <section class="panel section" id="analyzer">
+        <div class="panel-head"><div><h2>Task Summary Analyzer</h2><div class="subtle">Independent report module · separate from My Tasks</div></div><span class="category cat-Study">Program 2</span></div>
+        <div class="analyzer-grid">
+          <div class="analyzer-form"><h3>Build a summary report</h3><div class="field" style="margin-top:0"><label for="analysisCount">How many tasks do you want to analyze?</label><input id="analysisCount" class="analyzer-input" type="number" min="0" max="30" step="1" placeholder="Enter a whole number (0–30)"></div><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="primary" id="createForms">Create forms</button><button class="secondary" id="fillSample">Fill sample</button></div><div id="analysisForms" class="analyzer-rows"></div><div class="message" id="analysisMessage" role="status"></div></div>
+          <div class="report-box" id="analysisReport"><div class="empty">Your generated summary report will appear here.</div></div>
+        </div>
+      </section>
+      <section class="panel section" id="settings"><div class="panel-head"><h2>Project information</h2><span class="subtle">About this interface</span></div><div class="settings-note"><b>CLI Task Manager · Project Studio</b><br>This web interface mirrors the two Python programs. The Task Manager and Summary Analyzer maintain separate in-memory task lists. Task Manager IDs are unique and deleted IDs are not reused. Data clears when the page is refreshed, matching the original project behavior.</div></section>
+    </div>
+    <aside class="right-col">
+      <section class="panel section" id="progress"><div class="panel-head"><h2>Overall Progress</h2><span class="subtle">Task Manager</span></div><div class="progress-top"><span class="subtle">Completion rate</span><strong id="progressPercent">0%</strong></div><div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div><div class="subtle" style="margin-top:9px" id="progressCaption">0 of 0 tasks completed</div><div style="display:flex;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)"><div><div class="subtle">Pending</div><b id="sidePending">0</b></div><div><div class="subtle">Completed</div><b id="sideDone">0</b></div><div><div class="subtle">Total</div><b id="sideTotal">0</b></div></div></section>
+      <section class="panel"><div class="panel-head"><h2>Category Breakdown</h2><span class="subtle">Task Manager</span></div><div id="categoryBars"><div class="empty">No category data yet.</div></div></section>
+      <section class="panel"><div class="panel-head"><h2>Recently Added</h2><span class="subtle">Latest tasks</span></div><div class="recent-list" id="recentTasks"><div class="empty">Your new tasks will show here.</div></div></section>
+      <section class="panel"><div class="panel-head"><h2>Quick Guide</h2></div><div class="subtle" style="line-height:1.8"><b style="color:#555970">Task Management</b><br>Add tasks with a title, description and category. Search by ID or title, filter by category, update status or delete a task.<br><br><b style="color:#555970">Summary Analyzer</b><br>Enter a task count, complete each task form and generate a separate report with category totals and completion percentage.</div></section>
+    </aside>
+  </div>
 </main>
+</div>
+<div class="modal-backdrop" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Create a new task</h2><button class="close" id="closeModal" aria-label="Close">×</button></div><form id="taskForm"><div class="field"><label for="taskTitle">Task title</label><input id="taskTitle" maxlength="80" placeholder="e.g. Complete Python project" required></div><div class="field"><label for="taskDescription">Task description</label><textarea id="taskDescription" placeholder="Add a short description" required></textarea></div><div class="field"><label for="taskCategory">Category</label><select id="taskCategory" required><option value="">Select category</option><option>Study</option><option>Work</option><option>Personal</option><option>Health</option></select></div><div class="message" id="formMessage" role="status"></div><div class="form-actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button type="submit" class="primary">Add task</button></div></form></div></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
-const CATEGORIES=["Study","Work","Personal","Health"],STATUSES=["Pending","Completed"];
-const GRAD={Study:"linear-gradient(90deg,#6f86f5,#93a5ff)",Work:"linear-gradient(90deg,#9b6cf2,#c0a0ff)",Personal:"linear-gradient(90deg,#f59e0b,#fcc84a)",Health:"linear-gradient(90deg,#ec5c8a,#fb8a9c)"};
-let tasks=[],nextId=1;
+const CATEGORIES=['Study','Work','Personal','Health'],STATUSES=['Pending','Completed'];
+const COLORS={Study:'#8a79e8',Work:'#75a7e8',Personal:'#eabb59',Health:'#e88ba6'};
+let tasks=[],nextTaskId=1,analysisTasks=[];
 const $=id=>document.getElementById(id);
-function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-function say(node,msg,ok){node.textContent=msg;node.className="msg "+(msg?(ok?"ok":"err"):"")}
-
-/* ---------- Program 1: Task Manager ---------- */
-function addTask(){
-  const title=$("title").value.trim(),desc=$("desc").value.trim(),cat=$("cat").value,m=$("tmMsg");
-  if(!title)return say(m,"Error: task title cannot be empty.");
-  if(!desc)return say(m,"Error: task description cannot be empty.");
-  if(!CATEGORIES.includes(cat))return say(m,"Error: please select a valid category.");
-  tasks.push({id:nextId,title,description:desc,category:cat,status:STATUSES[0]});
-  say(m,`Task added successfully with ID ${nextId}.`,true);nextId++;
-  $("title").value=$("desc").value="";$("cat").value="";render();
+const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function message(node,text,type=''){node.textContent=text;node.className='message '+type}
+function toast(text){const node=$('toast');node.textContent=text;node.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>node.classList.remove('show'),2300)}
+function openModal(){$('taskModal').classList.add('open');$('taskTitle').focus()}
+function closeModal(){$('taskModal').classList.remove('open');$('taskForm').reset();message($('formMessage'),'')}
+$('openAdd').addEventListener('click',openModal);$('closeModal').addEventListener('click',closeModal);$('cancelModal').addEventListener('click',closeModal);$('taskModal').addEventListener('click',e=>{if(e.target===$('taskModal'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();const title=$('taskTitle').value.trim(),description=$('taskDescription').value.trim(),category=$('taskCategory').value;if(!title||!description||!CATEGORIES.includes(category)){message($('formMessage'),'Please enter a title, description and valid category.','err');return}tasks.push({id:nextTaskId++,title,description,category,status:'Pending'});closeModal();renderTasks();toast('Task added successfully.');});
+function setStatus(id){const task=tasks.find(t=>t.id===id);if(!task)return;task.status=task.status==='Pending'?'Completed':'Pending';renderTasks();toast(`Task ${id} updated to ${task.status}.`)}
+function deleteTask(id){const task=tasks.find(t=>t.id===id);if(!task)return;if(!confirm(`Delete task ${id}: ${task.title}?`))return;tasks=tasks.filter(t=>t.id!==id);renderTasks();toast(`Task ${id} deleted successfully.`)}
+function currentFilters(){return{q:$('globalSearch').value.trim().toLowerCase(),cat:$('categoryFilter').value,status:$('statusFilter').value}}
+function renderTasks(){const done=tasks.filter(t=>t.status==='Completed').length,pending=tasks.length-done,pct=tasks.length?done/tasks.length*100:0;const f=currentFilters();const visible=tasks.filter(t=>(f.cat==='All'||t.category===f.cat)&&(f.status==='All'||t.status===f.status)&&(!f.q||String(t.id)===f.q||t.title.toLowerCase().includes(f.q)));
+$('totalCount').textContent=tasks.length;$('doneCount').textContent=done;$('pendingCount').textContent=pending;$('progressPercent').textContent=Math.round(pct)+'%';$('progressFill').style.width=pct+'%';$('progressCaption').textContent=`${done} of ${tasks.length} tasks completed`;$('sidePending').textContent=pending;$('sideDone').textContent=done;$('sideTotal').textContent=tasks.length;
+$('taskRows').innerHTML=visible.map(t=>`<tr><td><div class="task-name">${esc(t.title)}</div><div class="task-id">ID #${t.id} · ${esc(t.description)}</div></td><td><span class="category cat-${t.category}">${t.category}</span></td><td><span class="status status-${t.status}">${t.status}</span></td><td><div class="actions"><button class="action" data-action="toggle" data-id="${t.id}">${t.status==='Pending'?'Complete':'Reopen'}</button><button class="action" data-action="delete" data-id="${t.id}" aria-label="Delete task ${t.id}">Delete</button></div></td></tr>`).join('');$('emptyTasks').style.display=visible.length?'none':'block';if(!tasks.length)$('emptyTasks').textContent='No tasks available. Add your first task to get started.';else if(!visible.length)$('emptyTasks').textContent='No tasks match your search or filters.';
+$('taskRows').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>btn.dataset.action==='toggle'?setStatus(Number(btn.dataset.id)):deleteTask(Number(btn.dataset.id))));
+$('categoryTabs').querySelectorAll('.tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.cat===f.cat));renderInsights(done,pending,pct);}
+function renderInsights(done,pending,pct){const counts=Object.fromEntries(CATEGORIES.map(c=>[c,tasks.filter(t=>t.category===c).length]));$('categoryBars').innerHTML=CATEGORIES.map(c=>`<div class="category-row"><span>${c}</span><div class="bar-track"><div class="bar-fill" style="width:${tasks.length?counts[c]/tasks.length*100:0}%;background:${COLORS[c]}"></div></div><b>${counts[c]}</b></div>`).join('');$('donutTotal').textContent=tasks.length;let start=0;const segments=CATEGORIES.map(c=>{const end=start+(tasks.length?counts[c]/tasks.length*100:0);const part=`${COLORS[c]} ${start}% ${end}%`;start=end;return part});$('categoryDonut').style.background=tasks.length?`conic-gradient(${segments.join(',')})`:'#eceef6';$('categoryLegend').innerHTML=CATEGORIES.map(c=>`<div><i style="background:${COLORS[c]}"></i><span>${c}</span><b>${counts[c]}</b></div>`).join('');
+$('recentTasks').innerHTML=tasks.length?[...tasks].slice(-4).reverse().map(t=>`<div class="recent-item"><div class="recent-icon">${({Study:'▤',Work:'▣',Personal:'☆',Health:'♡'})[t.category]}</div><div><b>${esc(t.title)}</b><small>ID #${t.id} · ${t.category}</small></div><span class="recent-status">${t.status}</span></div>`).join(''):'<div class="empty">Your new tasks will show here.</div>';
+$('overviewBars').innerHTML=tasks.length?`<div class="chart-col"><div class="chart-bar" style="height:${Math.max(5,pct)}%"></div><span>Completed</span></div><div class="chart-col"><div class="chart-bar" style="height:${Math.max(5,pending/tasks.length*100)}%;background:linear-gradient(180deg,#f4d27e,#e8b64f)"></div><span>Pending</span></div><div class="chart-col"><div class="chart-bar" style="height:100%;opacity:.2"></div><span>Total</span></div>`:'<div class="empty" style="width:100%">Your task overview will appear here.</div>';
 }
-function setStatus(t){t.status=t.status==="Pending"?"Completed":"Pending";say($("tmMsg"),`Task ${t.id} status updated to ${t.status}.`,true);render()}
-function removeTask(t){tasks=tasks.filter(x=>x!==t);say($("tmMsg"),`Task ${t.id} '${t.title}' deleted successfully.`,true);render()}
-function render(){
-  const q=$("search").value.trim().toLowerCase(),f=$("filter").value,list=$("list"),done=tasks.filter(t=>t.status==="Completed").length,pct=tasks.length?done/tasks.length*100:0;
-  $("cTotal").textContent=tasks.length;$("cDone").textContent=done;$("cPending").textContent=tasks.length-done;
-  $("ringPct").textContent=Math.round(pct)+"%";$("ringArc").setAttribute("stroke-dasharray",`${pct*4.396} 440`);
-  document.querySelectorAll(".pill").forEach(p=>p.classList.toggle("on",p.dataset.f===f));
-  const shown=tasks.filter(t=>(f==="All"||t.category===f)&&(!q||String(t.id)===q||t.title.toLowerCase().includes(q)));
-  list.replaceChildren();
-  if(!shown.length){list.append(el("div","empty",!tasks.length?"No tasks available.":q?"Task not found.":`No tasks found in ${f}.`));return}
-  shown.forEach(t=>{
-    const c=el("div","task "+t.category),r=el("div","row1"),next=t.status==="Pending"?"Completed":"Pending",p=el("div","prog"),i=el("i");
-    const upd=el("button","mini",`Mark ${next}`),del=el("button","mini","Delete");
-    upd.addEventListener("click",()=>setStatus(t));del.addEventListener("click",()=>removeTask(t));
-    r.append(el("span","tag","ID "+t.id),el("span","tag",t.category),el("span","tag",t.status),el("span","sp"),upd,del);
-    i.style.width=t.status==="Completed"?"100%":"0%";p.append(i);
-    c.append(r,el("h4","",t.title),el("p","",t.description),p);list.append(c)});
-}
-$("addBtn").addEventListener("click",addTask);$("search").addEventListener("input",render);$("filter").addEventListener("change",render);
-document.querySelectorAll(".pill").forEach(p=>p.addEventListener("click",()=>{$("filter").value=p.dataset.f;render()}));render();
-
-/* ---------- Program 2: Summary Analyzer ---------- */
-function makeForms(){
-  const raw=$("count").value.trim(),m=$("anMsg"),box=$("forms");
-  $("report").replaceChildren();box.replaceChildren();
-  if(!/^-?\d+$/.test(raw))return say(m,"Error: please enter a whole number.");
-  if(raw.startsWith("-"))return say(m,"Error: the number cannot be negative.");
-  const n=parseInt(raw,10);if(n>30)return say(m,"Error: please use 30 tasks or fewer in this preview.");
-  say(m,"");if(n===0)return showReport(analyze([]));
-  for(let i=1;i<=n;i++){
-    const r=el("div","row"),t=el("input"),c=el("select"),s=el("select");
-    t.placeholder=`Task ${i} title`;t.setAttribute("aria-label",`Task ${i} title`);t.className="rt";c.className="rc";s.className="rs";
-    c.append(new Option("Category",""),...CATEGORIES.map(x=>new Option(x,x)));s.append(new Option("Status",""),...STATUSES.map(x=>new Option(x,x)));
-    r.append(t,c,s);box.append(r)}
-  const g=el("button","btn","Generate report");g.id="genBtn";g.addEventListener("click",generate);box.append(g);
-}
-function generate(){
-  const rows=[...document.querySelectorAll("#forms .row")],list=[];
-  for(let i=0;i<rows.length;i++){
-    const title=rows[i].querySelector(".rt").value.trim(),cat=rows[i].querySelector(".rc").value,st=rows[i].querySelector(".rs").value;
-    if(!title)return say($("anMsg"),`Task ${i+1}: title cannot be empty.`);
-    if(!CATEGORIES.includes(cat))return say($("anMsg"),`Task ${i+1}: please select a valid category.`);
-    if(!STATUSES.includes(st))return say($("anMsg"),`Task ${i+1}: please select a valid status.`);
-    list.push({title,category:cat,status:st})}
-  say($("anMsg"),"");showReport(analyze(list));
-}
-function analyze(list){
-  const completed=list.filter(t=>t.status==="Completed").map(t=>t.title),pending=list.filter(t=>t.status==="Pending").map(t=>t.title);
-  const categories=Object.fromEntries(CATEGORIES.map(c=>[c,0]));list.forEach(t=>categories[t.category]++);
-  return{total:list.length,completed,pending,categories,percentage:list.length?completed.length/list.length*100:0};
-}
-function showReport(s){
-  const r=$("report");r.replaceChildren();r.append(el("h3","","Summary report"));
-  if(!s.total){const n=el("p","empty","No tasks to analyze.");n.id="rNote";r.append(n)}
-  const stats=el("div","stats");
-  [["Total tasks",s.total,"rTotal"],["Completed",s.completed.length,"rDone"],["Pending",s.pending.length,"rPending"],["Completion",s.percentage.toFixed(2)+"%","rPct"]].forEach(([l,v,id])=>{
-    const d=el("div","stat"),b=el("b","",v);b.id=id;d.append(b,el("span","",l));stats.append(d)});
-  const cats=el("div","card");cats.append(el("b","","Tasks per category"));
-  CATEGORIES.forEach(c=>{const row=el("div","cr"),tr=el("div","track"),fl=el("div","fill"),n=el("b","",s.categories[c]);
-    fl.style.width=(s.total?s.categories[c]/s.total*100:0)+"%";fl.style.background=GRAD[c];n.id="cat-"+c;tr.append(fl);row.append(el("span","",c),tr,n);cats.append(row)});
-  const lists=el("div","card");
-  [["Pending tasks",s.pending],["Completed tasks",s.completed]].forEach(([h,items])=>{
-    const d=el("div"),ol=el("ol");d.append(el("b","",h));ol.style.margin="6px 0 10px";
-    if(!items.length)d.append(el("div","mut","None"));else{items.forEach(x=>ol.append(el("li","",x)));d.append(ol)}lists.append(d)});
-  r.append(stats,cats,lists);
-}
-function fillSample(){
-  $("count").value="3";makeForms();
-  const data=[["Write report","Work","Completed"],["Revise loops","Study","Pending"],["Drink water","Health","Pending"]];
-  document.querySelectorAll("#forms .row").forEach((row,i)=>{row.querySelector(".rt").value=data[i][0];row.querySelector(".rc").value=data[i][1];row.querySelector(".rs").value=data[i][2]});
-}
-$("makeBtn").addEventListener("click",makeForms);$("sampleBtn").addEventListener("click",fillSample);
-$("count").addEventListener("keydown",e=>{if(e.key==="Enter")makeForms()});
-</script></body></html>
+$('globalSearch').addEventListener('input',renderTasks);$('categoryFilter').addEventListener('change',renderTasks);$('statusFilter').addEventListener('change',renderTasks);$('categoryTabs').querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{$('categoryFilter').value=tab.dataset.cat;renderTasks()}));
+// Independent Summary Analyzer (does not read or modify Task Manager tasks)
+function createAnalysisForms(){const raw=$('analysisCount').value.trim();$('analysisForms').innerHTML='';$('analysisReport').innerHTML='<div class="empty">Complete the task forms, then generate your report.</div>';if(!/^\d+$/.test(raw)){message($('analysisMessage'),'Please enter a whole number that is 0 or more.','err');return}const n=Number(raw);if(n>30){message($('analysisMessage'),'Please use 30 tasks or fewer in this web preview.','err');return}message($('analysisMessage'),'');if(n===0){showAnalysisReport([]);return}for(let i=1;i<=n;i++){const row=document.createElement('div');row.className='analyzer-row';row.innerHTML=`<input class="an-title" maxlength="80" placeholder="Task ${i} title" aria-label="Task ${i} title"><select class="an-category" aria-label="Task ${i} category"><option value="">Category</option>${CATEGORIES.map(c=>`<option>${c}</option>`).join('')}</select><select class="an-status" aria-label="Task ${i} status"><option value="">Status</option>${STATUSES.map(s=>`<option>${s}</option>`).join('')}</select>`;$('analysisForms').append(row)}const btn=document.createElement('button');btn.className='primary';btn.textContent='Generate report';btn.style.marginTop='5px';btn.addEventListener('click',generateAnalysis);$('analysisForms').append(btn)}
+function generateAnalysis(){const rows=[...$('analysisForms').querySelectorAll('.analyzer-row')],data=[];for(let i=0;i<rows.length;i++){const title=rows[i].querySelector('.an-title').value.trim(),category=rows[i].querySelector('.an-category').value,status=rows[i].querySelector('.an-status').value;if(!title){message($('analysisMessage'),`Task ${i+1}: title cannot be empty.`,'err');return}if(!CATEGORIES.includes(category)){message($('analysisMessage'),`Task ${i+1}: please select a valid category.`,'err');return}if(!STATUSES.includes(status)){message($('analysisMessage'),`Task ${i+1}: please select a valid status.`,'err');return}data.push({title,category,status})}message($('analysisMessage'),'');showAnalysisReport(data)}
+function showAnalysisReport(data){analysisTasks=data;const completed=data.filter(t=>t.status==='Completed'),pending=data.filter(t=>t.status==='Pending'),counts=Object.fromEntries(CATEGORIES.map(c=>[c,data.filter(t=>t.category===c).length])),pct=data.length?completed.length/data.length*100:0;$('analysisReport').innerHTML=`<div class="panel-head" style="margin-bottom:4px"><h2>Summary report</h2><span class="subtle">Generated independently</span></div>${data.length?'': '<div class="subtle">No tasks to analyze.</div>'}<div class="report-stats"><div class="report-stat"><b>${data.length}</b><small>Total tasks</small></div><div class="report-stat"><b>${completed.length}</b><small>Completed</small></div><div class="report-stat"><b>${pending.length}</b><small>Pending</small></div><div class="report-stat"><b>${pct.toFixed(2)}%</b><small>Completion</small></div></div><b style="font-size:11px">Tasks per category</b>${CATEGORIES.map(c=>`<div class="category-row"><span>${c}</span><div class="bar-track"><div class="bar-fill" style="width:${data.length?counts[c]/data.length*100:0}%;background:${COLORS[c]}"></div></div><b>${counts[c]}</b></div>`).join('')}<div class="report-lists"><div><h4>Pending tasks</h4>${pending.length?`<ul>${pending.map(t=>`<li>${esc(t.title)}</li>`).join('')}</ul>`:'<span class="subtle">None</span>'}</div><div><h4>Completed tasks</h4>${completed.length?`<ul>${completed.map(t=>`<li>${esc(t.title)}</li>`).join('')}</ul>`:'<span class="subtle">None</span>'}</div></div>`}
+$('createForms').addEventListener('click',createAnalysisForms);$('analysisCount').addEventListener('keydown',e=>{if(e.key==='Enter')createAnalysisForms()});$('fillSample').addEventListener('click',()=>{$('analysisCount').value=3;createAnalysisForms();const sample=[['Write report','Work','Completed'],['Revise loops','Study','Pending'],['Drink water','Health','Pending']];$('analysisForms').querySelectorAll('.analyzer-row').forEach((row,i)=>{row.querySelector('.an-title').value=sample[i][0];row.querySelector('.an-category').value=sample[i][1];row.querySelector('.an-status').value=sample[i][2]})});
+document.querySelectorAll('[data-nav]').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('[data-nav]').forEach(a=>a.classList.remove('active'));link.classList.add('active')}));
+renderTasks();
+</script>
+</body></html>
